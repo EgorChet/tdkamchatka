@@ -1,76 +1,182 @@
 <script setup>
 import { computed } from 'vue'
-import { img, site } from '../data/site.js'
+import { img } from '../data/site.js'
 import { content } from '../data/content.js'
+import { groups, groupsFor, catsFor, productsIn, byLocale, producers, t, producerById } from '../data/catalog.js'
 import { useLocale } from '../composables/useLocale.js'
 import { useSeo } from '../composables/useSeo.js'
+import ProductCard from '../components/ProductCard.vue'
 import LeadForm from '../components/LeadForm.vue'
+import CountUp from '../components/CountUp.vue'
 
-const { locale, ui, tx, isEn } = useLocale()
+const { locale, ui, isEn, site, tx } = useLocale()
 const page = computed(() => content.pages.home[locale.value])
-const path = isEn.value ? '/en/' : '/'
+const about = computed(() => content.pages.about[locale.value])
+const P = isEn.value ? '/en' : ''
+const L = (ru, en) => (isEn.value ? en : ru)
 
 useSeo({
   title: page.value.title,
   description: page.value.description,
-  path,
-  image: 'hero.webp',
+  path: isEn.value ? '/en/' : '/',
+  ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name[locale.value], url: isEn.value ? 'https://tdkamchatka.ru/en/' : 'https://tdkamchatka.ru/', inLanguage: locale.value }],
 })
+
+const gl = computed(() => groupsFor(locale.value))
+const total = computed(() => byLocale(locale.value).length)
+const prodList = producers
+
+// hand-picked showcase: one or two from each category, only items that have photos
+const pick = (g, c, i = 0) => productsIn(locale.value, g, c)[i]
+const featured = computed(() =>
+  (isEn.value
+    ? [pick('fish', 'gorbusha'), pick('fish', 'keta', 1), pick('fish', 'golets'), pick('fish', 'treska', 1), pick('caviar', 'salted'), pick('caviar', 'frozen')]
+    : [pick('fish', 'gorbusha', 3), pick('fish', 'keta', 3), pick('fish', 'kijuch'), pick('fish', 'golets', 1), pick('caviar', 'salted'), pick('caviar', 'frozen'), pick('semi', 'steaks'), pick('semi', 'vacuum', 2)]
+  ).filter(Boolean),
+)
+const stats = computed(() => [
+  { to: 25, suffix: '+', label: L('лет на рынке', 'years on the market') },
+  { to: site.offices.length, label: L('офиса: Москва, СПб, Владивосток', 'offices: Moscow, SPb, Vladivostok') },
+  { to: producers.length, label: L('предприятий-партнёров на Камчатке', 'partner plants in Kamchatka') },
+  { to: total.value, label: L('позиций в каталоге', 'items in the catalogue') },
+])
 </script>
 
 <template>
   <section class="hero">
-    <div class="hero__media">
-      <img :src="img('hero.webp')" alt="" width="1600" height="1077" fetchpriority="high" />
-    </div>
-    <div class="hero__shade" />
-    <div class="hero__content container">
-      <p class="eyebrow">{{ tx(site.tagline2) }}</p>
+    <img class="hero__img" :src="img('hero.webp')" alt="" width="2000" height="1330" fetchpriority="high" />
+    <div class="hero__shade" aria-hidden="true" />
+    <div class="container hero__body">
+      <p class="eyebrow eyebrow--light">{{ isEn ? 'Wholesale · Moscow warehouse' : 'Оптовые поставки · склад в Москве' }}</p>
       <h1>{{ page.h1 }}</h1>
-      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem">
-        <router-link class="btn js-primary-cta" :to="isEn ? '/en/fish' : '/fish'">{{ isEn ? 'Wild fish' : 'Рыба' }} — {{ ui.ctaOrder }}</router-link>
-        <router-link class="btn btn--ghost" :to="isEn ? '/en/caviar' : '/caviar'">{{ isEn ? 'Caviar' : 'Икра' }} — {{ ui.ctaOrder }}</router-link>
+      <p class="hero__sub">{{ page.sub }}</p>
+      <div class="hero__cta">
+        <router-link class="btn js-primary-cta" :to="`${P}/price-list`">{{ ui.ctaPrice }}</router-link>
+        <router-link class="btn btn--ghost" :to="`${P}/fish`">{{ ui.ctaAllProducts }}</router-link>
+      </div>
+      <div class="hero__tiles">
+        <router-link v-for="g in gl.slice(0, 2)" :key="g" :to="`${P}/${g}`" class="hero__tile">
+          <img :src="img(groups[g].photo)" alt="" width="120" height="120" loading="eager" />
+          <span><strong>{{ tx(groups[g].name) }}</strong><small>{{ ui.ctaOrder }} →</small></span>
+        </router-link>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container grid-2">
-      <div v-reveal>
-        <p class="eyebrow">{{ content.pages.about[locale].h1 }}</p>
-        <h2>{{ tx(site.tagline) }}</h2>
-        <p>{{ content.pages.about[locale].text }}</p>
-        <router-link class="btn btn--ghost" :to="isEn ? '/en/about' : '/about'">{{ ui.ctaMore }}</router-link>
+  <section class="strip">
+    <div class="container strip__grid">
+      <div v-for="(s, i) in stats" :key="i" v-reveal="i * 60" class="strip__item">
+        <b><CountUp :to="s.to" :suffix="s.suffix || ''" /></b>
+        <span>{{ s.label }}</span>
       </div>
-      <div v-reveal="80" class="grid-2" style="grid-template-columns: 1fr 1fr">
-        <router-link class="card" :to="isEn ? '/en/fish' : '/fish'">
-          <div class="card__media"><img :src="img('fish-tile.webp')" alt="" width="800" height="500" loading="lazy" /></div>
-          <div class="card__body"><h3>{{ isEn ? 'Fresh-frozen fish' : 'Рыба свежезамороженная' }}</h3><span class="accent">{{ ui.ctaOrder }} →</span></div>
-        </router-link>
-        <router-link class="card" :to="isEn ? '/en/caviar' : '/caviar'">
-          <div class="card__media"><img :src="img('caviar-tile.webp')" alt="" width="800" height="500" loading="lazy" /></div>
-          <div class="card__body"><h3>{{ isEn ? 'Salmon caviar' : 'Икра лососёвая' }}</h3><span class="accent">{{ ui.ctaOrder }} →</span></div>
-        </router-link>
+    </div>
+  </section>
+
+  <section id="about" class="section about">
+    <div class="container about__grid">
+      <div v-reveal class="about__text">
+        <p class="eyebrow">{{ L('О компании', 'About us') }}</p>
+        <h2>{{ isEn ? 'Wild Kamchatka salmon straight from the producers' : 'Дикий лосось и красная икра с Камчатки' }}</h2>
+        <p v-for="(p, i) in about.paragraphs" :key="i">{{ p }}</p>
+        <p class="about__slogan">{{ about.slogan }}</p>
+        <router-link class="btn btn--dark" :to="`${P}/about`">{{ ui.ctaMore }}</router-link>
+      </div>
+      <div v-reveal="100" class="collage" aria-hidden="true">
+        <img class="collage__a" :src="img('about-1.webp')" alt="" width="640" height="426" loading="lazy" />
+        <img class="collage__b" :src="img('about-2.webp')" alt="" width="426" height="640" loading="lazy" />
+        <img class="collage__c" :src="img('about-3.webp')" alt="" width="640" height="800" loading="lazy" />
       </div>
     </div>
   </section>
 
   <section class="section section--soft">
     <div class="container">
-      <h2 v-reveal>{{ ui.suppliers }}</h2>
-      <div class="grid-3" style="margin-top: 1.25rem">
-        <article v-for="(s, i) in content.suppliers.slice(0, 3)" :key="i" class="tile" v-reveal="i * 70">
-          <h3>{{ tx(s.name) }}</h3>
-          <p>{{ tx(s.text) }}</p>
-        </article>
+      <div v-reveal class="head">
+        <p class="eyebrow">{{ ui.catalog }}</p>
+        <h2>{{ isEn ? 'What we supply' : 'Что мы поставляем' }}</h2>
       </div>
-      <router-link style="display: inline-block; margin-top: 1.25rem" class="btn btn--dark" :to="isEn ? '/en/suppliers' : '/suppliers'">{{ ui.ctaMore }}</router-link>
+      <div class="gtiles">
+        <router-link v-for="(g, i) in gl" :key="g" v-reveal="i * 80" :to="`${P}/${g}`" class="gtile">
+          <img :src="img(groups[g].photo)" :alt="tx(groups[g].name)" width="900" height="600" loading="lazy" />
+          <span class="gtile__shade" />
+          <span class="gtile__body">
+            <strong>{{ tx(groups[g].name) }}</strong>
+            <em>{{ tx(groups[g].lead) }}</em>
+            <span class="gtile__chips"><i v-for="c in catsFor(locale, g).slice(0, 5)" :key="c.slug">{{ tx(c.name) }}</i></span>
+            <span class="gtile__go">{{ ui.ctaOrder }} →</span>
+          </span>
+        </router-link>
+      </div>
     </div>
   </section>
 
-  <section id="lead" class="section">
-    <div class="container" style="max-width: 640px" v-reveal>
-      <LeadForm :source="'home'" :title="ui.ctaPrice" with-email with-message />
+  <section class="section">
+    <div class="container">
+      <div v-reveal class="head head--row">
+        <div>
+          <p class="eyebrow">{{ ui.catalog }}</p>
+          <h2>{{ isEn ? 'From the catalogue' : 'Из каталога' }}</h2>
+        </div>
+        <router-link class="btn btn--dark" :to="`${P}/fish`">{{ ui.ctaAllProducts }} →</router-link>
+      </div>
+      <div class="pgrid">
+        <ProductCard v-for="p in featured" :key="p.id" :p="p" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--navy why">
+    <div class="container">
+      <div v-reveal class="head">
+        <p class="eyebrow eyebrow--light">{{ isEn ? 'Why TD Kamchatka' : 'Почему ТД Камчатка' }}</p>
+        <h2>{{ isEn ? 'Direct supply, simple terms' : 'Прямые поставки и понятные условия' }}</h2>
+      </div>
+      <div class="why__grid">
+        <div v-for="(w, i) in content.why[locale]" :key="i" v-reveal="i * 70" class="why__card">
+          <span class="why__n">0{{ i + 1 }}</span>
+          <h3>{{ w.t }}</h3>
+          <p>{{ w.d }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div v-reveal class="head head--row">
+        <div>
+          <p class="eyebrow">{{ ui.suppliers }}</p>
+          <h2>{{ isEn ? 'Our partners — producers' : 'Наши партнёры — производители' }}</h2>
+        </div>
+        <router-link class="btn btn--dark" :to="`${P}/suppliers`">{{ ui.ctaMore }} →</router-link>
+      </div>
+      <div class="plogos">
+        <router-link v-for="(p, i) in prodList" :key="p.id" v-reveal="i * 50" :to="`${P}/suppliers#${p.id}`" class="plogo">
+          <img :src="img(p.logo)" :alt="tx(p.name)" width="240" height="120" loading="lazy" />
+          <span>{{ tx(p.short) }}</span>
+        </router-link>
+      </div>
+    </div>
+  </section>
+
+  <section id="lead" class="section section--soft contact">
+    <div class="container contact__grid">
+      <div v-reveal class="contact__text">
+        <p class="eyebrow">{{ isEn ? 'Contacts' : 'Контакты' }}</p>
+        <h2>{{ isEn ? 'We will contact you' : 'Мы обязательно свяжемся с вами' }}</h2>
+        <ul class="offices">
+          <li v-for="o in site.offices" :key="o.phone.href">
+            <strong>{{ tx(o.city) }}</strong>
+            <span>{{ tx(o.address) }}</span>
+            <a :href="`tel:${o.phone.href}`" data-track="phone_click">{{ isEn ? o.phone.intl : o.phone.label }}</a>
+            <a :href="`mailto:${o.email}`" data-track="email_click">{{ o.email }}</a>
+          </li>
+        </ul>
+        <p class="muted">{{ site.hours[locale] }}</p>
+      </div>
+      <div v-reveal="100" class="contact__form">
+        <LeadForm source="home" :title="ui.ctaLead" with-city />
+      </div>
     </div>
   </section>
 </template>

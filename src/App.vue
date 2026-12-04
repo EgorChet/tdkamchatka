@@ -4,15 +4,15 @@ import { useRoute } from 'vue-router'
 import { useHead } from '@unhead/vue'
 import manropeCyr from '@fontsource-variable/manrope/files/manrope-cyrillic-wght-normal.woff2?url'
 import manropeLat from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url'
-import serifCyr from '@fontsource-variable/source-serif-4/files/source-serif-4-cyrillic-wght-normal.woff2?url'
-import serifLat from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2?url'
+import jostCyr from '@fontsource-variable/jost/files/jost-cyrillic-wght-normal.woff2?url'
+import jostLat from '@fontsource-variable/jost/files/jost-latin-wght-normal.woff2?url'
 import SiteHeader from './components/SiteHeader.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import AppUpdateBanner from './components/AppUpdateBanner.vue'
 import { useLocale } from './composables/useLocale.js'
 
 useHead({
-  link: [manropeCyr, manropeLat, serifCyr, serifLat].map((href) => ({
+  link: [manropeCyr, manropeLat, jostCyr, jostLat].map((href) => ({
     rel: 'preload',
     as: 'font',
     type: 'font/woff2',
@@ -57,34 +57,10 @@ const onScroll = () => {
   })
 }
 
-const SEL = '.card, .tile, .product'
-const move = (e) => {
-  const el = e.target.closest?.(SEL)
-  if (!el) return
-  const r = el.getBoundingClientRect()
-  const px = (e.clientX - r.left) / r.width
-  const py = (e.clientY - r.top) / r.height
-  el.style.setProperty('--rx', `${((px - 0.5) * 6).toFixed(2)}deg`)
-  el.style.setProperty('--ry', `${((0.5 - py) * 6).toFixed(2)}deg`)
-}
-const leave = (e) => {
-  const el = e.target.closest?.(SEL)
-  if (!el || el.contains(e.relatedTarget)) return
-  el.style.setProperty('--rx', '0deg')
-  el.style.setProperty('--ry', '0deg')
-}
-
 onMounted(() => {
   window.addEventListener('scroll', onScroll, { passive: true })
   onScroll()
   setTimeout(watchCta, 350)
-  const fine =
-    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
-    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (fine) {
-    document.addEventListener('pointermove', move, { passive: true })
-    document.addEventListener('pointerout', leave, { passive: true })
-  }
 })
 onBeforeUnmount(() => {
   io?.disconnect()

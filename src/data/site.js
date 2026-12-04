@@ -1,3 +1,4 @@
+import { groups, groupsFor, catsFor, catalog, t } from './catalog.js'
 export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://tdkamchatka.ru').replace(/\/$/, '')
 
 export const site = {
@@ -50,7 +51,7 @@ export const site = {
   },
   openingHours: ['Mo-Fr 09:00-18:00'],
   geo: null, // TODO: coordinates for Moscow office
-  emails: { info: 'info@tdkamchatka.ru', rk: 'rk@tdkamchatka.ru' },
+  emails: { info: 'info@tdkamchatka.ru', sales: 'info@tdkamchatka.ru', rk: 'rk@tdkamchatka.ru' },
   phones: {
     sales: [{ label: '+7 (495) 128-97-99', href: '+74951289799', intl: '+7 495 128-97-99' }],
   },
@@ -82,52 +83,22 @@ export const site = {
   },
 }
 
-export const nav = {
-  ru: [
-    { to: '/about', label: 'О компании' },
-    {
-      to: '/fish',
-      label: 'Рыба',
-      children: [
-        { to: '/fish', label: 'Вся рыба' },
-        { to: '/fish/gorbusha', label: 'Горбуша' },
-        { to: '/fish/keta', label: 'Кета' },
-        { to: '/fish/kijuch', label: 'Кижуч' },
-        { to: '/fish/golets', label: 'Голец' },
-        { to: '/fish/kambala', label: 'Камбала' },
-        { to: '/fish/treska', label: 'Треска' },
-        { to: '/fish/navaga', label: 'Навага' },
-      ],
-    },
-    {
-      to: '/caviar',
-      label: 'Икра',
-      children: [
-        { to: '/caviar', label: 'Вся икра' },
-        { to: '/caviar/salted', label: 'Солёная фасованная' },
-        { to: '/caviar/frozen', label: 'Солёно-мороженая' },
-        { to: '/caviar/gifts', label: 'Подарочные наборы' },
-      ],
-    },
-    { to: '/semi', label: 'Полуфабрикаты' },
-    { to: '/suppliers', label: 'Поставщики' },
-    { to: '/contacts', label: 'Контакты' },
-  ],
-  en: [
-    { to: '/en/about', label: 'About us' },
-    {
-      to: '/en/fish',
-      label: 'Fish',
-      children: [
-        { to: '/en/fish', label: 'All fish' },
-        { to: '/en/caviar', label: 'Salmon caviar' },
-      ],
-    },
-    { to: '/en/caviar', label: 'Caviar' },
-    { to: '/en/suppliers', label: 'Partners' },
-    { to: '/en/contacts', label: 'Contacts' },
-  ],
+const navFor = (locale) => {
+  const en = locale === 'en'
+  const p = en ? '/en' : ''
+  const items = [{ to: `${p}/about`, label: en ? 'About us' : 'О компании' }]
+  for (const g of groupsFor(locale)) {
+    items.push({
+      to: `${p}/${g}`,
+      label: t(groups[g].nav, locale),
+      children: catsFor(locale, g).map((c) => ({ to: `${p}/${g}/${c.slug}`, label: t(c.name, locale) })),
+    })
+  }
+  items.push({ to: `${p}/suppliers`, label: en ? 'Partners' : 'Поставщики' })
+  items.push({ to: `${p}/contacts`, label: en ? 'Contacts' : 'Контакты' })
+  return items
 }
+export const nav = { ru: navFor('ru'), en: navFor('en') }
 
 export const img = (name) => `${import.meta.env.BASE_URL}img/${name}`
 export const video = (name) => `${import.meta.env.BASE_URL}video/${name}`
@@ -137,21 +108,24 @@ export function localeFromPath(path = '/') {
 }
 
 export function twinPath(path = '/') {
-  const map = {
-    '/': '/en/',
-    '/about': '/en/about',
-    '/fish': '/en/fish',
-    '/caviar': '/en/caviar',
-    '/semi': '/en/semi',
-    '/suppliers': '/en/suppliers',
-    '/contacts': '/en/contacts',
-    '/price-list': '/en/price-list',
-    '/privacy': '/en/privacy',
-    '/thanks': '/en/thanks',
-  }
-  const reverse = Object.fromEntries(Object.entries(map).map(([a, b]) => [b, a]))
   const clean = path.replace(/\/$/, '') || '/'
-  if (map[clean]) return map[clean]
-  if (reverse[clean]) return reverse[clean]
-  return path.startsWith('/en') ? '/' : '/en/'
+  const isEn = clean === '/en' || clean.startsWith('/en/')
+  const rest = isEn ? clean.replace(/^\/en/, '') || '/' : clean
+  const to = (r) => (isEn ? r : r === '/' ? '/en/' : `/en${r}`)
+  const m = rest.match(/^\/product\/(.+)$/)
+  if (m) {
+    const p = catalog.find((x) => x.id === m[1])
+    const g = p?.group || 'fish'
+    const twinLocale = isEn ? 'ru' : 'en'
+    return groupsFor(twinLocale).includes(g) ? to(`/${g}`) : to('/')
+  }
+  const m2 = rest.match(/^\/(fish|caviar|semi)(?:\/([^/]+))?$/)
+  if (m2) {
+    const twinLocale = isEn ? 'ru' : 'en'
+    const g = m2[1]
+    if (!groupsFor(twinLocale).includes(g)) return to('/')
+    const hasCat = m2[2] && catsFor(twinLocale, g).some((c) => c.slug === m2[2])
+    return to(hasCat ? rest : `/${g}`)
+  }
+  return to(rest)
 }

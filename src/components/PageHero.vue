@@ -1,28 +1,26 @@
 <script setup>
 import { img } from '../data/site.js'
-defineProps({
-  image: String,
-  eyebrow: String,
-  title: String,
-  lead: String,
-  crumbs: { type: Array, default: () => [] },
-})
+import { useLocale } from '../composables/useLocale.js'
+defineProps({ image: { type: String, default: 'hero.webp' }, title: String, lead: String, eyebrow: String, crumbs: { type: Array, default: () => [] }, pos: { type: String, default: 'center' } })
+const { homeTo, ui } = useLocale()
 </script>
 
 <template>
-  <section class="page-hero" :class="{ 'has-img': image }">
-    <div v-if="image" class="page-hero__img" aria-hidden="true"><img :src="img(image)" alt="" width="1200" height="800" fetchpriority="high" /></div>
-    <div class="container">
-      <nav v-if="crumbs.length" class="crumbs" aria-label="Хлебные крошки">
-        <router-link to="/">Главная</router-link>
-        <template v-for="c in crumbs" :key="c.path">
-          <span>/</span>
+  <section class="page-hero">
+    <img class="page-hero__img" :src="img(image)" alt="" width="1600" height="900" fetchpriority="high" :style="{ objectPosition: pos }" />
+    <div class="page-hero__shade" aria-hidden="true" />
+    <div class="container page-hero__body">
+      <nav v-if="crumbs.length" class="crumbs" :aria-label="ui.home">
+        <router-link :to="homeTo">{{ ui.home }}</router-link>
+        <template v-for="c in crumbs" :key="c.name">
+          <span aria-hidden="true">/</span>
           <router-link v-if="c.path" :to="c.path">{{ c.name }}</router-link>
+          <span v-else>{{ c.name }}</span>
         </template>
       </nav>
       <span v-if="eyebrow" class="eyebrow">{{ eyebrow }}</span>
       <h1><slot name="title">{{ title }}</slot></h1>
-      <p v-if="lead">{{ lead }}</p>
+      <p v-if="lead" class="page-hero__lead">{{ lead }}</p>
       <slot />
     </div>
   </section>

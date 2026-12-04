@@ -7,43 +7,37 @@ const pages = {
   Home: () => import('./pages/HomePage.vue'),
   About: () => import('./pages/AboutPage.vue'),
   Catalog: () => import('./pages/CatalogPage.vue'),
+  Product: () => import('./pages/ProductPage.vue'),
   Suppliers: () => import('./pages/SuppliersPage.vue'),
   Contacts: () => import('./pages/ContactsPage.vue'),
+  PriceList: () => import('./pages/PriceListPage.vue'),
   Legal: () => import('./pages/LegalPage.vue'),
   Thanks: () => import('./pages/ThanksPage.vue'),
   NotFound: () => import('./pages/NotFoundPage.vue'),
 }
 
-const ru = [
-  { path: '/', component: pages.Home },
-  { path: '/about', component: pages.About },
-  { path: '/fish', component: pages.Catalog, props: { group: 'fish' } },
-  { path: '/fish/:category', component: pages.Catalog, props: (r) => ({ group: 'fish', category: r.params.category }) },
-  { path: '/caviar', component: pages.Catalog, props: { group: 'caviar' } },
-  { path: '/caviar/:category', component: pages.Catalog, props: (r) => ({ group: 'caviar', category: r.params.category }) },
-  { path: '/semi', component: pages.Catalog, props: { group: 'semi' } },
-  { path: '/suppliers', component: pages.Suppliers },
-  { path: '/contacts', component: pages.Contacts },
-  { path: '/price-list', component: pages.Contacts, props: { focus: 'price' } },
-  { path: '/privacy', component: pages.Legal, props: { doc: 'privacy' } },
-  { path: '/rules', component: pages.Legal, props: { doc: 'rules' } },
-  { path: '/offer', component: pages.Legal, props: { doc: 'offer' } },
-  { path: '/cookies', component: pages.Legal, props: { doc: 'cookies' } },
-  { path: '/thanks', component: pages.Thanks, meta: { noindex: true } },
-]
-
-const en = [
-  { path: '/en/', component: pages.Home },
-  { path: '/en/about', component: pages.About },
-  { path: '/en/fish', component: pages.Catalog, props: { group: 'fish' } },
-  { path: '/en/caviar', component: pages.Catalog, props: { group: 'caviar' } },
-  { path: '/en/semi', component: pages.Catalog, props: { group: 'semi' } },
-  { path: '/en/suppliers', component: pages.Suppliers },
-  { path: '/en/contacts', component: pages.Contacts },
-  { path: '/en/price-list', component: pages.Contacts, props: { focus: 'price' } },
-  { path: '/en/privacy', component: pages.Legal, props: { doc: 'privacy' } },
-  { path: '/en/thanks', component: pages.Thanks, meta: { noindex: true } },
-]
+const mk = (pre) => {
+  const r = [
+    { path: pre || '/', component: pages.Home },
+    { path: `${pre}/about`, component: pages.About },
+    { path: `${pre}/suppliers`, component: pages.Suppliers },
+    { path: `${pre}/contacts`, component: pages.Contacts },
+    { path: `${pre}/price-list`, component: pages.PriceList },
+    { path: `${pre}/product/:id`, component: pages.Product, props: (r) => ({ id: r.params.id }) },
+    { path: `${pre}/privacy`, component: pages.Legal, props: { doc: 'privacy' } },
+    { path: `${pre}/thanks`, component: pages.Thanks, meta: { noindex: true } },
+  ]
+  for (const g of ['fish', 'caviar', 'semi']) {
+    r.push({ path: `${pre}/${g}`, component: pages.Catalog, props: { group: g } })
+    r.push({ path: `${pre}/${g}/:category`, component: pages.Catalog, props: (rt) => ({ group: g, category: rt.params.category }) })
+  }
+  if (!pre) {
+    for (const d of ['rules', 'offer', 'cookies']) r.push({ path: `/${d}`, component: pages.Legal, props: { doc: d } })
+  }
+  return r
+}
+const ru = mk('')
+const en = mk('/en').map((r) => (r.path === '/en' ? { ...r, path: '/en/' } : r))
 
 const routes = [...ru, ...en, { path: '/:pathMatch(.*)*', component: pages.NotFound }]
 

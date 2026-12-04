@@ -22,7 +22,7 @@ walk(dist)
 routes.unshift('/')
 
 const today = new Date().toISOString().slice(0, 10)
-const prio = (r) => (r === '/' || r === '/en/' ? '1.0' : r.includes('/products/') ? '0.9' : '0.7')
+const prio = (r) => (r === '/' || r === '/en/' ? '1.0' : r.includes('/product/') ? '0.6' : /\/(fish|caviar|semi)\//.test(r) ? '0.9' : '0.7')
 const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes
   .map((r) => `  <url><loc>${SITE}${r}</loc><lastmod>${today}</lastmod><priority>${prio(r)}</priority></url>`)
   .join('\n')}\n</urlset>\n`

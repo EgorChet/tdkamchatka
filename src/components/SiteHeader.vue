@@ -1,64 +1,72 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount, watch } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { img } from '../data/site.js'
 import { useLocale } from '../composables/useLocale.js'
 
-const solid = ref(false)
+const scrolled = ref(false)
 const open = ref(false)
 const route = useRoute()
-const { menu, ui, homeTo, otherLangTo, site, companyName, address } = useLocale()
+const { menu, ui, homeTo, otherLangTo, site, companyName, isEn, address } = useLocale()
 
-const onScroll = () => (solid.value = window.scrollY > 24)
+/** Pages that start with a full-width photo hero: header floats transparent over it. */
+const overlay = computed(() => {
+  const p = (route.path.replace(/^\/en(?=\/|$)/, '').replace(/\/$/, '')) || '/'
+  return !/^\/(product|thanks)\b/.test(p) && (/^\/$|^\/(about|suppliers|contacts|price-list|fish|caviar|semi|privacy|rules|offer|cookies)(\/|$)/.test(p))
+})
+const solid = computed(() => open.value || !overlay.value || scrolled.value)
+const logo = computed(() => (isEn.value ? 'logo-en.webp' : 'logo-white.webp'))
+
+const onScroll = () => (scrolled.value = window.scrollY > 24)
+const closeDrops = () => document.querySelectorAll('.nav-drop[open]').forEach((d) => d.removeAttribute('open'))
+const onDoc = (e) => { if (!e.target.closest?.('.nav-drop')) closeDrops() }
+const onKey = (e) => { if (e.key === 'Escape') { open.value = false; closeDrops() } }
 onMounted(() => {
   onScroll()
   window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('keydown', onKey)
+  document.addEventListener('click', onDoc)
 })
-onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
-watch(
-  () => route.fullPath,
-  () => (open.value = false),
-)
-watch(open, (v) => {
-  if (typeof document !== 'undefined') document.body.style.overflow = v ? 'hidden' : ''
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('keydown', onKey)
+  document.removeEventListener('click', onDoc)
 })
+watch(() => route.fullPath, () => { open.value = false; closeDrops(); onScroll() })
+watch(open, (v) => { if (typeof document !== 'undefined') document.body.style.overflow = v ? 'hidden' : '' })
+const priceTo = computed(() => (isEn.value ? '/en/price-list' : '/price-list'))
 </script>
 
 <template>
   <header class="site-header" :class="{ 'is-solid': solid, 'is-open': open }">
-    <div class="container">
-      <div class="header-actions" style="justify-content: flex-start">
-        <a class="header-phone" :href="`tel:${site.phones.sales[0].href}`" data-track="phone_click">
-          {{ site.phones.sales[0].label }}
-        </a>
-      </div>
+    <div class="container site-header__row">
       <router-link class="logo" :to="homeTo" :aria-label="`${companyName} — ${ui.home}`">
-        <img :src="img('logo-white.webp')" :alt="companyName" width="156" height="48" style="height: auto" />
+        <img :src="img(logo)" :alt="companyName" width="64" height="64" />
+        <span class="logo__txt">{{ isEn ? 'TD Kamchatka' : 'ТД Камчатка' }}</span>
       </router-link>
+      <nav class="nav" aria-label="Main">
+        <template v-for="n in menu" :key="n.to">
+          <details v-if="n.children" class="nav-drop">
+            <summary>{{ n.label }}</summary>
+            <div class="nav-drop__menu">
+              <router-link :to="n.to">{{ isEn ? 'All' : 'Всё в разделе' }}</router-link>
+              <router-link v-for="c in n.children" :key="c.to" :to="c.to">{{ c.label }}</router-link>
+            </div>
+          </details>
+          <router-link v-else :to="n.to">{{ n.label }}</router-link>
+        </template>
+      </nav>
       <div class="header-actions">
-        <nav class="nav" aria-label="Main">
-          <template v-for="n in menu" :key="n.to">
-            <details v-if="n.children" class="nav-drop">
-              <summary>{{ n.label }}</summary>
-              <div class="nav-drop__menu">
-                <router-link :to="n.to">{{ n.label }}</router-link>
-                <router-link v-for="c in n.children" :key="c.to" :to="c.to">{{ c.label }}</router-link>
-              </div>
-            </details>
-            <router-link v-else :to="n.to">{{ n.label }}</router-link>
-          </template>
-          <router-link class="btn btn--sm" :to="homeTo === '/' ? '/price-list' : '/en/price-list'">{{ ui.ctaPrice }}</router-link>
-        </nav>
+        <a class="header-phone" :href="`tel:${site.phones.sales[0].href}`" data-track="phone_click">{{ site.phones.sales[0].label }}</a>
+        <router-link class="btn btn--sm header-cta" :to="priceTo">{{ ui.ctaPrice }}</router-link>
         <router-link class="lang-switch" :to="otherLangTo">{{ ui.lang }}</router-link>
-        <button class="burger" :aria-expanded="open" aria-label="Menu" @click="open = !open">
-          <span /><span /><span />
-        </button>
+        <button class="burger" :aria-expanded="open" :aria-label="isEn ? 'Menu' : 'Меню'" @click="open = !open"><span /><span /><span /></button>
       </div>
     </div>
   </header>
 
-  <div class="mobile-menu" :class="{ 'is-open': open }">
-    <nav class="mm__links">
+  <div class="mobile-menu" :class="{ 'is-open': open }" @click.self="open = false">
+    <nav class="mm__links" :aria-label="isEn ? 'Mobile menu' : 'Мобильное меню'">
       <template v-for="n in menu" :key="n.to">
         <router-link :to="n.to">{{ n.label }}</router-link>
         <div v-if="n.children" class="mm__sub">
@@ -67,8 +75,8 @@ watch(open, (v) => {
       </template>
     </nav>
     <div class="mm__foot">
-      <a class="btn" :href="`tel:${site.phones.sales[0].href}`">{{ site.phones.sales[0].label }}</a>
-      <router-link class="btn btn--ghost" :to="homeTo === '/' ? '/price-list' : '/en/price-list'">{{ ui.ctaPrice }}</router-link>
+      <a class="btn" :href="`tel:${site.phones.sales[0].href}`" data-track="phone_click">{{ site.phones.sales[0].label }}</a>
+      <router-link class="btn btn--ghost" :to="priceTo">{{ ui.ctaPrice }}</router-link>
       <p>{{ address.short }}</p>
     </div>
   </div>

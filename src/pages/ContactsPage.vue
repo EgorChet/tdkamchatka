@@ -1,41 +1,52 @@
 <script setup>
 import { useLocale } from '../composables/useLocale.js'
 import { useSeo } from '../composables/useSeo.js'
+import PageHero from '../components/PageHero.vue'
 import LeadForm from '../components/LeadForm.vue'
+import LineIcon from '../components/LineIcon.vue'
 
-defineProps({ focus: { type: String, default: '' } })
-
-const { ui, isEn, site, tx } = useLocale()
-const path = isEn.value ? '/en/contacts' : '/contacts'
+const { locale, ui, isEn, tx, site } = useLocale()
+const P = isEn.value ? '/en' : ''
+const title = isEn.value ? 'Contacts' : 'Контакты'
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': site.offices.map((o, i) => ({
+    '@type': 'LocalBusiness',
+    '@id': `https://tdkamchatka.ru/#office-${i}`,
+    name: `${site.name[locale.value]} — ${tx(o.city)}`,
+    telephone: o.phone.href,
+    email: o.email,
+    openingHours: site.openingHours,
+    address: { '@type': 'PostalAddress', streetAddress: tx(o.address), addressLocality: tx(o.city), addressCountry: 'RU' },
+    parentOrganization: { '@id': 'https://tdkamchatka.ru/#org' },
+  })),
+}
 useSeo({
-  title: `${ui.value.ctaContact} — ${isEn.value ? 'TD Kamchatka' : 'ТД Камчатка'}`,
-  description: site.address[isEn.value ? 'en' : 'ru'].full,
-  path,
-  crumbs: [{ name: ui.value.ctaContact, path }],
+  title,
+  description: isEn.value ? 'TD Kamchatka offices in Moscow, Saint Petersburg and Vladivostok: addresses, phones, email.' : 'Офисы ТД Камчатка в Москве, Санкт-Петербурге и Владивостоке: адреса, телефоны, email. Склад в Москве.',
+  path: `${P}/contacts`,
+  crumbs: [{ name: title, path: `${P}/contacts` }],
+  ld: [ld],
 })
 </script>
 
 <template>
-  <header class="page-hero">
-    <div class="container">
-      <h1>{{ focus === 'price' ? ui.ctaPrice : ui.ctaContact }}</h1>
-      <p>{{ tx(site.hours) }}</p>
-    </div>
-  </header>
-  <section class="section" style="padding-top:0">
-    <div class="container grid-2">
-      <div v-reveal style="display:grid;gap:1rem">
-        <article v-for="(o,i) in site.offices" :key="i" class="tile">
-          <h3>{{ tx(o.city) }}</h3>
-          <p>{{ tx(o.address) }}</p>
-          <p><a :href="`tel:${o.phone.href}`" data-track="phone_click">{{ isEn ? o.phone.intl : o.phone.label }}</a></p>
-          <p><a :href="`mailto:${o.email}`" data-track="email_click">{{ o.email }}</a></p>
-        </article>
-        <p>{{ site.legalName }} · INN {{ site.inn }} · OGRN {{ site.ogrn }}</p>
+  <PageHero image="fish-tile.webp" :title="title" :crumbs="[{ name: title }]" />
+  <section class="section contact">
+    <div class="container contact__grid">
+      <div v-reveal class="contact__text">
+        <ul class="offices offices--cards">
+          <li v-for="o in site.offices" :key="o.phone.href">
+            <strong>{{ isEn ? o.city.en + ' office' : 'Офис: ' + o.city.ru }}</strong>
+            <span class="offices__row"><LineIcon name="pin" />{{ tx(o.address) }}</span>
+            <a class="offices__row" :href="`tel:${o.phone.href}`" data-track="phone_click"><LineIcon name="phone" />{{ isEn ? o.phone.intl : o.phone.label }}</a>
+            <a class="offices__row" :href="`mailto:${o.email}`" data-track="email_click"><LineIcon name="mail" />{{ o.email }}</a>
+          </li>
+        </ul>
+        <p class="muted">{{ site.hours[locale] }}</p>
+        <p class="muted">{{ site.legalName }} · {{ isEn ? 'PSRN' : 'ОГРН' }} {{ site.ogrn }} · {{ isEn ? 'Tax ID' : 'ИНН' }} {{ site.inn }}</p>
       </div>
-      <div id="lead" v-reveal="80">
-        <LeadForm :source="focus === 'price' ? 'price-list' : 'contacts'" :title="ui.ctaPrice" with-email with-message />
-      </div>
+      <div id="lead" v-reveal="100" class="contact__form"><LeadForm source="contacts" :title="ui.ctaLead" with-city /></div>
     </div>
   </section>
 </template>

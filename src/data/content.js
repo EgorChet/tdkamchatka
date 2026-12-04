@@ -1,42 +1,6 @@
-import products from './products.json'
+import { producers, t } from './catalog.js'
 
-const suppliers = [
-  {
-    name: { ru: 'ООО «Восточный берег»', en: 'Vostochny Bereg, LLC' },
-    text: {
-      ru: 'Основано в 1998 году. Одно из стабильных и динамично развивающихся предприятий Камчатского края.',
-      en: 'Founded in 1998. One of the most stable and dynamically developing enterprises in the Kamchatka Territory.',
-    },
-  },
-  {
-    name: { ru: 'ООО «РПЗ Максимовский»', en: 'RPZ Maksimovsky, LLC' },
-    text: {
-      ru: 'Расположен в селе Ивашка Карагинского района. Вылов и переработка водных биоресурсов.',
-      en: 'Located in Ivashka, Karaginsky District. Harvesting and processing of aquatic resources.',
-    },
-  },
-  {
-    name: { ru: 'ООО «Укинский лиман»', en: 'Ukinskiy Liman, LLC' },
-    text: {
-      ru: 'Высокотехнологичная компания на севере Камчатки, устье реки Ука.',
-      en: 'A high-tech company in northern Kamchatka at the mouth of the Uka river.',
-    },
-  },
-  {
-    name: { ru: 'АО «Колхоз имени Бекерева»', en: 'Kolkhoz Bekereva, JSC' },
-    text: {
-      ru: 'Одно из крупнейших предприятий рыболовной отрасли Камчатского края, история более 80 лет.',
-      en: 'One of the largest fishing enterprises in Kamchatka, with a history of more than 80 years.',
-    },
-  },
-  {
-    name: { ru: 'ООО «РУСАК»', en: 'RUSAK, LLC' },
-    text: {
-      ru: 'Завод у пересечения рек Ивашка, Дранка, Русакова — продуктивных нерестовых рек восточной Камчатки.',
-      en: 'Plant at the intersection of the Ivashka, Dranka and Rusakova rivers on Eastern Kamchatka.',
-    },
-  },
-]
+export { t }
 
 const ui = {
   ru: {
@@ -45,8 +9,9 @@ const ui = {
     ctaContact: 'Связаться',
     ctaOrder: 'Заказать',
     ctaMore: 'Подробнее',
+    ctaAllProducts: 'Весь каталог',
     privacy: 'Политика конфиденциальности',
-    rules: 'Правила сайта',
+    rules: 'Правила пользования сайтом',
     offer: 'Публичная оферта',
     cookies: 'Политика cookie',
     lang: 'EN',
@@ -54,17 +19,36 @@ const ui = {
     formName: 'Имя',
     formPhone: 'Телефон',
     formEmail: 'Email',
+    formCity: 'Город',
     formMessage: 'Суть обращения',
     formSend: 'Отправить',
     formConsent: 'Нажимая кнопку, вы даёте согласие на обработку персональных данных в соответствии с',
     formConsentLink: 'политикой конфиденциальности',
-    floatCta: 'Узнать цены / прайс-лист',
+    formError: 'Укажите телефон или email и подтвердите согласие.',
+    floatCta: 'Получить прайс-лист',
     thanksTitle: 'Спасибо за заявку',
-    thanksText: 'Мы свяжемся с вами в ближайшее время.',
+    thanksText: 'Мы обязательно свяжемся с вами в ближайшее время.',
     notFound: 'Страница не найдена',
     backHome: 'На главную',
-    askPrice: 'Узнать цены',
+    askPrice: 'Узнать цену',
     suppliers: 'Поставщики',
+    catalog: 'Каталог',
+    producer: 'Производитель',
+    allProducers: 'Все производители',
+    allSizes: 'Любой размер',
+    form: 'Заморозка',
+    any: 'Любая',
+    size: 'Размер',
+    found: 'Позиций',
+    reset: 'Сбросить',
+    specs: 'Характеристики',
+    related: 'Другие позиции',
+    requestPrice: 'Запросить цену и условия',
+    requestFor: 'Позиция',
+    noPrices: 'Актуальные цены и условия отгрузки отправим по запросу.',
+    glossaryTitle: 'Что означают сокращения',
+    cookieText: 'Мы используем файлы cookie для удобства пользования сайтом.',
+    cookieOk: 'ОК',
   },
   en: {
     ctaLead: 'Contact me',
@@ -72,6 +56,7 @@ const ui = {
     ctaContact: 'Contact',
     ctaOrder: 'Order',
     ctaMore: 'Learn more',
+    ctaAllProducts: 'Full catalogue',
     privacy: 'Privacy policy',
     rules: 'Site rules',
     offer: 'Public offer',
@@ -81,17 +66,36 @@ const ui = {
     formName: 'Name',
     formPhone: 'Phone',
     formEmail: 'Email',
+    formCity: 'City',
     formMessage: 'Message',
     formSend: 'Send',
     formConsent: 'By clicking the button, you agree to personal data processing under the',
     formConsentLink: 'privacy policy',
-    floatCta: 'Request a price list',
+    formError: 'Please enter a phone or email and confirm the consent.',
+    floatCta: 'Get the price list',
     thanksTitle: 'Thank you for your request',
     thanksText: 'We will contact you shortly.',
     notFound: 'Page not found',
     backHome: 'Back home',
-    askPrice: 'Ask for prices',
+    askPrice: 'Ask for price',
     suppliers: 'Partners',
+    catalog: 'Catalogue',
+    producer: 'Producer',
+    allProducers: 'All producers',
+    allSizes: 'Any size',
+    form: 'Freezing',
+    any: 'Any',
+    size: 'Size',
+    found: 'Items',
+    reset: 'Reset',
+    specs: 'Specifications',
+    related: 'More items',
+    requestPrice: 'Request price and terms',
+    requestFor: 'Item',
+    noPrices: 'Current prices and shipping terms are sent on request.',
+    glossaryTitle: 'Abbreviations',
+    cookieText: 'We use cookies to make the site more convenient.',
+    cookieOk: 'OK',
   },
 }
 
@@ -99,79 +103,72 @@ const pages = {
   home: {
     ru: {
       title: 'Купить красную рыбу и икру оптом в Москве — ТД Камчатка',
-      description: 'Оптовые поставки дикого камчатского лосося и красной икры. Москва, Санкт-Петербург, Владивосток.',
+      description: 'Дикий камчатский лосось и красная икра оптом напрямую от производителей. Склад в Москве, офисы в Санкт-Петербурге и Владивостоке. Прайс-лист по запросу.',
       h1: 'Дикий камчатский лосось и красная икра',
+      sub: 'напрямую от производителя',
     },
     en: {
       title: 'TD Kamchatka — wholesale wild salmon and Russian caviar',
-      description: 'Wholesale wild Kamchatka salmon and red caviar. Moscow, Saint Petersburg, Vladivostok.',
+      description: 'Wholesale wild Kamchatka salmon and salmon caviar (red caviar) straight from producers. Warehouse in Moscow, offices in Saint Petersburg and Vladivostok.',
       h1: 'Kamchatka wild salmon and caviar',
+      sub: 'simple, natural, good',
     },
   },
   about: {
     ru: {
-      title: 'О компании — ТД Камчатка',
-      description: 'Московское представительство рыбодобывающего и перерабатывающего холдинга Камчатки.',
+      title: 'О компании',
+      description: 'ТД «Камчатка» — московское представительство рыбодобывающего и перерабатывающего холдинга Камчатки. Более 25 лет поставляем дикий лосось и красную икру.',
       h1: 'О компании',
-      text: 'ООО «ТД Камчатка» — московское представительство рыбодобывающего и перерабатывающего холдинга Камчатки. Мы поставляем дикий лосось и красную икру напрямую от производителей.',
+      paragraphs: [
+        'Торговый дом Камчатка — московское представительство рыбодобывающего и перерабатывающего холдинга Камчатки, куда входят несколько предприятий.',
+        'На протяжении более 25 лет мы поставляем только самую высококачественную продукцию, которую по достоинству оценили покупатели по всей России, в странах СНГ и дальнего зарубежья.',
+        'Вы можете купить красную рыбу свежемороженую, а также красную икру оптом в Москве с нашего склада по выгодным ценам.',
+      ],
+      slogan: 'ТД Камчатка — только самое лучшее с Камчатки!',
     },
     en: {
-      title: 'About us — TD Kamchatka',
-      description: 'Moscow representative office of a Kamchatka fishing and processing holding.',
+      title: 'About us',
+      description: 'TD Kamchatka is the Moscow representative office of a Kamchatka fishing and processing holding. We supply wild salmon and salmon caviar.',
       h1: 'About us',
-      text: 'TD Kamchatka, LLC is the Moscow representative office of a Kamchatka fishing and processing holding. We supply wild salmon and red caviar directly from producers.',
+      paragraphs: [
+        '“TD Kamchatka”, LLC is the Moscow representative office of the fishing and processing holding of Kamchatka, which includes several enterprises.',
+        'For more than 20 years our company has specialized in fishing and processing of wild salmon on the East Coast of Kamchatka. We produce genuine salmon caviar within four hours after the fish has been caught, and supply it to Russia, the CIS countries and the EU.',
+        'You can buy fresh-frozen wild Kamchatka salmon, as well as red caviar in bulk in Moscow from our warehouse at competitive prices.',
+      ],
+      slogan: '“TD Kamchatka”, LLC — the very best of Kamchatka!',
     },
   },
 }
 
-const fishCats = [
-  { slug: 'gorbusha', label: { ru: 'Горбуша', en: 'Pink salmon' }, group: 'fish' },
-  { slug: 'keta', label: { ru: 'Кета', en: 'Chum' }, group: 'fish' },
-  { slug: 'kijuch', label: { ru: 'Кижуч', en: 'Coho' }, group: 'fish' },
-  { slug: 'golets', label: { ru: 'Голец', en: 'Char' }, group: 'fish' },
-  { slug: 'kambala', label: { ru: 'Камбала', en: 'Flounder' }, group: 'fish' },
-  { slug: 'treska', label: { ru: 'Треска', en: 'Cod' }, group: 'fish' },
-  { slug: 'navaga', label: { ru: 'Навага', en: 'Navaga' }, group: 'fish' },
-  { slug: 'farsch-moloki', label: { ru: 'Молоки и фарш', en: 'Milt & mince' }, group: 'fish' },
-]
-
-const caviarCats = [
-  { slug: 'ikrasolenaya', alias: 'salted', label: { ru: 'Икра солёная фасованная', en: 'Salted packed caviar' }, group: 'caviar' },
-  { slug: 'ikramorojenaya', alias: 'frozen', label: { ru: 'Икра солёно-мороженая', en: 'Salted frozen caviar' }, group: 'caviar' },
-  { slug: 'ikravpodarok', alias: 'gifts', label: { ru: 'Подарочные наборы', en: 'Gift sets' }, group: 'caviar' },
-]
-
-const semiCats = [
-  { slug: 'shtuchka', label: { ru: 'Штучка (вакуум)', en: 'Vacuum pieces' }, group: 'semi' },
-  { slug: 'steiki', label: { ru: 'Стейки', en: 'Steaks' }, group: 'semi' },
-  { slug: 'pfrozn', label: { ru: 'Молоки и фарш', en: 'Milt & mince' }, group: 'semi' },
-]
-
-export function t(dict, locale) {
-  return dict?.[locale] ?? dict?.ru ?? dict
+const why = {
+  ru: [
+    { t: 'Напрямую от производителей', d: 'Продукция заводов Камчатки: «Восточный берег», «Максимовский», «Колхоз имени Бекерева», «Укинский лиман».' },
+    { t: 'Склад в Москве', d: 'Купить красную рыбу и икру оптом можно с нашего склада в Москве.' },
+    { t: 'Три офиса', d: 'Москва, Санкт-Петербург и Владивосток — ближе к покупателям и производству.' },
+    { t: 'Заявки 24/7', d: 'Принимаем заказы через форму на сайте круглосуточно, офис работает Пн–Пт с 09:00 до 18:00.' },
+  ],
+  en: [
+    { t: 'Straight from producers', d: 'Products of Kamchatka plants: Vostochny Bereg, Maksimovsky, Kolkhoz Bekereva, Ukinsky Liman.' },
+    { t: 'Moscow warehouse', d: 'Buy red fish and caviar in bulk from our warehouse in Moscow.' },
+    { t: 'Three offices', d: 'Moscow, Saint Petersburg and Vladivostok — close to buyers and to production.' },
+    { t: 'Requests 24/7', d: 'Send requests through the website any time; the office works Mon–Fri 09:00–18:00.' },
+  ],
 }
 
-export function productsFor({ locale = 'ru', category } = {}) {
-  return products.filter((p) => {
-    if (p.locale !== locale && !(locale === 'en' && p.locale === 'en')) return false
-    if (!category) return true
-    if (locale === 'en') {
-      // EN dump is flat under category "products" — split by keywords
-      const title = (p.title || '').toLowerCase()
-      if (category === 'fish') return !/caviar|roe|икра/.test(title)
-      if (category === 'caviar') return /caviar|roe|икра/.test(title)
-      return true
-    }
-    return p.category === category
-  })
+const glossary = {
+  ru: [
+    ['ПБГ', 'Потрошёная, без головы'],
+    ['НР', 'Неразделанная (целая рыба)'],
+    ['IQF / штучная', 'Индивидуальная шоковая заморозка каждой рыбы'],
+    ['Блочная', 'Заморозка рыбы блоком'],
+    ['S / M / L', 'Размерные группы: от мелкой к крупной (диапазон веса указан в карточке)'],
+  ],
+  en: [
+    ['HG', 'Headed and gutted'],
+    ['IQF', 'Individually quick frozen, piece by piece'],
+    ['BQF', 'Block quick frozen'],
+    ['S / M / L', 'Size groups from small to large (weight range is given on the item page)'],
+  ],
 }
 
-export const content = {
-  suppliers,
-  ui,
-  pages,
-  fishCats,
-  caviarCats,
-  semiCats,
-  products,
-}
+export const content = { ui, pages, why, glossary, producers }
