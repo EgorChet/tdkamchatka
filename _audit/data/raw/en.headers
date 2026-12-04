@@ -1,0 +1,15 @@
+HTTP/2 200 
+server: ddos-guard
+set-cookie: __ddg8_=daM21Ya2F0sn1bkl; Domain=.tdkamchatka.ru; Path=/; Expires=Fri, 04-Dec-2026 21:42:28 GMT
+set-cookie: __ddg10_=1796419348; Domain=.tdkamchatka.ru; Path=/; Expires=Fri, 04-Dec-2026 21:42:28 GMT
+set-cookie: __ddg9_=5.28.187.0; Domain=.tdkamchatka.ru; Path=/; Expires=Fri, 04-Dec-2026 21:42:28 GMT
+set-cookie: __ddg1_=AbwrA6ArewREAnhsvE0A; Domain=.tdkamchatka.ru; HttpOnly; Path=/; Expires=Sat, 04-Dec-2027 21:22:28 GMT
+date: Fri, 04 Dec 2026 21:22:28 GMT
+content-type: text/html; charset=UTF-8
+last-modified: Mon, 17 Mar 2025 14:46:17 GMT
+etag: W/"fa43-6308ad9c202a8-gzip"
+x-frame-options: SAMEORIGIN
+x-host: en.tdkamchatka.ru
+x-tilda-server: 10
+x-tilda-imprint: 7f3a29ea-956a-48f8-9d04-db083e745bdf
+

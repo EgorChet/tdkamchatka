@@ -1,0 +1,22 @@
+User-Agent: *
+Disallow: /page8990669.html
+Disallow: /header
+Disallow: /page9015620.html
+Disallow: /footer
+Disallow: /page47851717.html
+Disallow: /oferta
+Disallow: /tilda/form*
+Disallow: /tilda/rec*
+Disallow: /tilda/click*
+Disallow: /tilda/scroll*
+Disallow: /tilda/popup*
+Disallow: /tilda/cart*
+Disallow: /tilda/product*
+Disallow: /tilda/event*
+Disallow: /*_escaped_fragment_*
+Disallow:
+
+
+Sitemap: https://tdkamchatka.ru/sitemap.xml
+Sitemap: https://tdkamchatka.ru/sitemap-store.xml
+Host: https://tdkamchatka.ru
