@@ -2,7 +2,7 @@
 import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { site } from '../data/site.js'
-import { goal } from '../lib/analytics.js'
+import { goal, attribution, attributionLine } from '../lib/analytics.js'
 import { useLocale } from '../composables/useLocale.js'
 
 const props = defineProps({
@@ -43,6 +43,7 @@ async function submit() {
     name: name.value, phone: phone.value, email: email.value, city: city.value, message: message.value,
     product: props.product, source: props.source, locale: locale.value,
     page: typeof location !== 'undefined' ? location.href : '',
+    attribution: attribution(),
   }
   if (site.formEndpoint) {
     try {
@@ -54,7 +55,7 @@ async function submit() {
     }
   } else {
     const body = encodeURIComponent(
-      [`Заявка / Lead (${props.source})`, props.product && `${ui.value.requestFor}: ${props.product}`, name.value, phone.value, email.value, city.value, message.value].filter(Boolean).join('\n'),
+      [`Заявка / Lead (${props.source})`, props.product && `${ui.value.requestFor}: ${props.product}`, name.value, phone.value, email.value, city.value, message.value, attributionLine() && `\n${attributionLine()}`].filter(Boolean).join('\n'),
     )
     window.location.href = `mailto:${site.emails.sales}?subject=${encodeURIComponent(props.product ? `Запрос цены: ${props.product}` : 'Заявка с сайта')}&body=${body}`
   }
