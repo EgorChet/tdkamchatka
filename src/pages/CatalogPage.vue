@@ -20,7 +20,7 @@ const cat = computed(() => cats.value.find((c) => c.slug === props.category))
 const all = computed(() => productsIn(locale.value, props.group, cat.value?.slug))
 
 const title = computed(() => (cat.value ? `${tx(cat.value.name)}${isEn.value ? '' : ''}` : tx(g.value.name)))
-const h1 = computed(() => (cat.value ? `${tx(cat.value.name)} — ${tx(g.value.name).toLowerCase()}` : tx(g.value.name)))
+const h1 = computed(() => (cat.value ? tx(cat.value.name) : tx(g.value.name)))
 const path = computed(() => `${P}/${props.group}${cat.value ? '/' + cat.value.slug : ''}`)
 
 const description = computed(() =>
