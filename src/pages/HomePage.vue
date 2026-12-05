@@ -44,7 +44,7 @@ const stats = computed(() => [
 
 <template>
   <section class="hero">
-    <img class="hero__img" :src="img('hero.webp')" alt="" width="2000" height="1330" fetchpriority="high" />
+    <img class="hero__img" :src="img('hero.webp')" :srcset="`${img('hero-m.webp')} 828w, ${img('hero.webp')} 1620w`" sizes="100vw" alt="" width="1620" height="1077" fetchpriority="high" />
     <div class="hero__shade" aria-hidden="true" />
     <div class="container hero__body">
       <p class="eyebrow eyebrow--light">{{ isEn ? 'Wholesale · Moscow warehouse' : 'Оптовые поставки · склад в Москве' }}</p>
@@ -56,7 +56,7 @@ const stats = computed(() => [
       </div>
       <div class="hero__tiles">
         <router-link v-for="g in gl.slice(0, 2)" :key="g" :to="`${P}/${g}`" class="hero__tile">
-          <img :src="img(groups[g].photo)" alt="" width="120" height="120" loading="eager" />
+          <img :src="img(groups[g].photo.replace('.webp', '-s.webp'))" alt="" width="120" height="120" decoding="async" />
           <span><strong>{{ tx(groups[g].name) }}</strong><small>{{ ui.ctaOrder }} →</small></span>
         </router-link>
       </div>
@@ -82,9 +82,9 @@ const stats = computed(() => [
         <router-link class="btn btn--dark" :to="`${P}/about`">{{ ui.ctaMore }}</router-link>
       </div>
       <div v-reveal="100" class="collage" aria-hidden="true">
-        <img class="collage__a" :src="img('about-1.webp')" alt="" width="640" height="426" loading="lazy" />
-        <img class="collage__b" :src="img('about-2.webp')" alt="" width="426" height="640" loading="lazy" />
-        <img class="collage__c" :src="img('about-3.webp')" alt="" width="640" height="800" loading="lazy" />
+        <img class="collage__a" :src="img('about-1.webp')" :srcset="`${img('about-1-m.webp')} 480w, ${img('about-1.webp')} 800w`" sizes="(max-width: 700px) 60vw, 360px" alt="" width="640" height="426" loading="lazy" decoding="async" />
+        <img class="collage__b" :src="img('about-2.webp')" :srcset="`${img('about-2-m.webp')} 400w, ${img('about-2.webp')} 533w`" sizes="(max-width: 700px) 40vw, 260px" alt="" width="426" height="640" loading="lazy" decoding="async" />
+        <img class="collage__c" :src="img('about-3.webp')" :srcset="`${img('about-3-m.webp')} 400w, ${img('about-3.webp')} 800w`" sizes="(max-width: 700px) 60vw, 360px" alt="" width="640" height="800" loading="lazy" decoding="async" />
       </div>
     </div>
   </section>
@@ -97,7 +97,7 @@ const stats = computed(() => [
       </div>
       <div class="gtiles">
         <router-link v-for="(g, i) in gl" :key="g" v-reveal="i * 80" :to="`${P}/${g}`" class="gtile">
-          <img :src="img(groups[g].photo)" :alt="tx(groups[g].name)" width="900" height="600" loading="lazy" />
+          <img :src="img(groups[g].photo)" :srcset="`${img(groups[g].photo.replace('.webp', '-m.webp'))} 480w, ${img(groups[g].photo)} 900w`" sizes="(max-width: 700px) 92vw, 33vw" :alt="tx(groups[g].name)" width="900" height="600" loading="lazy" decoding="async" />
           <span class="gtile__shade" />
           <span class="gtile__body">
             <strong>{{ tx(groups[g].name) }}</strong>
