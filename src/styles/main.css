@@ -325,3 +325,7 @@ main { min-height: 60vh; }
   .pcard__foot .btn { width: 100%; }
   .gtile__shade { background: linear-gradient(180deg, rgba(5, 25, 55, 0.25) 0%, rgba(5, 25, 55, 0.92) 70%); }
 }
+.pdp__grid > * { min-width: 0; }
+
+/* touch targets: comfortable footer links on phones */
+@media (max-width: 899px) { .site-footer a { display: inline-block; padding-top: 7px; padding-bottom: 7px; } }
