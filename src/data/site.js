@@ -111,6 +111,7 @@ export function twinPath(path = '/') {
   const clean = path.replace(/\/$/, '') || '/'
   const isEn = clean === '/en' || clean.startsWith('/en/')
   const rest = isEn ? clean.replace(/^\/en/, '') || '/' : clean
+  if (!isEn && /^\/(rules|offer|cookies)$/.test(clean)) return '/en/'
   const to = (r) => (isEn ? r : r === '/' ? '/en/' : `/en${r}`)
   const m = rest.match(/^\/product\/(.+)$/)
   if (m) {
