@@ -33,7 +33,7 @@ onBeforeUnmount(() => {
   document.removeEventListener('click', onDoc)
 })
 watch(() => route.fullPath, () => { open.value = false; closeDrops(); onScroll() })
-watch(open, (v) => { if (typeof document !== 'undefined') document.body.style.overflow = v ? 'hidden' : '' })
+watch(open, (v) => { if (typeof document !== 'undefined') { document.body.style.overflow = v ? 'hidden' : ''; document.documentElement.style.overflow = v ? 'hidden' : '' } })
 const priceTo = computed(() => (isEn.value ? '/en/price-list' : '/price-list'))
 </script>
 

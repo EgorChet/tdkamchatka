@@ -85,7 +85,7 @@ main { min-height: 60vh; }
 @media (min-width: 1080px) and (max-width: 1260px) { .header-phone { display: none; } .logo__txt { display: none; } }
 @media (max-width: 479px) { .logo__txt { font-size: 0.9rem; } .logo img { width: 46px; height: 46px; } }
 
-.mobile-menu { position: fixed; inset: 0; z-index: 45; background: var(--ink); color: #fff; padding: calc(var(--header-h) + 1rem) 1.25rem 2rem; overflow-y: auto; transform: translateY(-100%); visibility: hidden; transition: transform 0.4s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s 0.4s; display: flex; flex-direction: column; }
+.mobile-menu { position: fixed; inset: 0; z-index: 45; background: var(--ink); color: #fff; padding: calc(var(--header-h) + 1rem) 1.25rem 2rem; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; transform: translateY(-100%); visibility: hidden; transition: transform 0.4s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s 0.4s; display: flex; flex-direction: column; }
 .mobile-menu.is-open { transform: none; visibility: visible; transition: transform 0.4s cubic-bezier(0.7, 0, 0.2, 1); }
 .mm__links { display: grid; gap: 0.2rem; font: 600 1.35rem/1.2 var(--display); }
 .mm__links > a { padding: 0.55rem 0; }
