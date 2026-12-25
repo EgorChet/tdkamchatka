@@ -1,0 +1,570 @@
+{
+  "\u0000vite/modulepreload-polyfill.js": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "\u0000vite/preload-helper.js": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "index.html": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "node_modules/@fontsource-variable/jost/files/jost-cyrillic-wght-normal.woff2?url": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "node_modules/@fontsource-variable/jost/files/jost-latin-wght-normal.woff2?url": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "node_modules/@fontsource-variable/manrope/files/manrope-cyrillic-wght-normal.woff2?url": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "node_modules/@unhead/vue/dist/client.mjs": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "node_modules/@unhead/vue/dist/shared/vue.BT5UveGE.mjs": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "node_modules/@unhead/vue/dist/shared/vue.CRUyf2JW.mjs": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "node_modules/@vue/shared/dist/shared.esm-bundler.js": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "node_modules/hookable/dist/index.mjs": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "node_modules/unhead/dist/shared/unhead.7KbVEryd.mjs": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "node_modules/unhead/dist/shared/unhead.BL7LA3bQ.mjs": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "node_modules/unhead/dist/shared/unhead.BP2aBciP.mjs": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "node_modules/unhead/dist/shared/unhead.CEJWGQDg.mjs": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "node_modules/unhead/dist/shared/unhead.CErFnYz-.mjs": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "node_modules/unhead/dist/shared/unhead.CcIz-1wG.mjs": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "node_modules/unhead/dist/shared/unhead.CddW0PJl.mjs": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "node_modules/unhead/dist/shared/unhead.YQ96Bmg0.mjs": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "node_modules/unhead/dist/shared/unhead.mZmt1d9n.mjs": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "node_modules/vite-ssg/dist/index.mjs": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "node_modules/vite-ssg/dist/shared/vite-ssg.C6pK7rvr.mjs": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "node_modules/vite-ssg/dist/shared/vite-ssg.ETIvV-80.mjs": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "node_modules/vue-router/dist/RouterLink-CPUnr16d.js": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "node_modules/vue-router/dist/RouterView-CuTPa8eW.js": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "node_modules/vue-router/dist/devtools-BbgG-2Xl.js": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "node_modules/vue-router/dist/injectionSymbols-B38fr3Ur.js": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "node_modules/vue-router/dist/useApi--qCRhwkd.js": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "node_modules/vue-router/dist/vue-router.js": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "src/App.vue": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "src/components/AppUpdateBanner.vue": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "src/components/AppUpdateBanner.vue?vue&type=style&index=0&lang.css": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "src/components/CountUp.vue": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/HomePage-DajetleG.js",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/HomePage-C0T4vHFe.css"
+  ],
+  "src/components/CountUp.vue?vue&type=style&index=0&lang.css": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/HomePage-DajetleG.js",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/HomePage-C0T4vHFe.css"
+  ],
+  "src/components/LeadForm.vue": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/LeadForm-BRxYPl7Z.js"
+  ],
+  "src/components/LineIcon.vue": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/ContactsPage-DpKqZ3x4.js"
+  ],
+  "src/components/OrderTerms.vue": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/OrderTerms-5aEaGSKN.js",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/OrderTerms-OGPPAKRW.css"
+  ],
+  "src/components/OrderTerms.vue?vue&type=style&index=0&lang.css": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/OrderTerms-5aEaGSKN.js",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/OrderTerms-OGPPAKRW.css"
+  ],
+  "src/components/PageHero.vue": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/PageHero-Cck3lh2F.js"
+  ],
+  "src/components/ProductCard.vue": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/ProductCard-Ckt7mttA.js"
+  ],
+  "src/components/SiteFooter.vue": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "src/components/SiteHeader.vue": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "src/composables/useAppUpdate.js": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "src/composables/useLocale.js": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "src/composables/useRequest.js": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "src/composables/useSeo.js": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/useSeo-Bb8h6pDr.js"
+  ],
+  "src/data/catalog.js": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "src/data/catalog.json": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "src/data/content.js": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "src/data/legal.js": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/LegalPage-BgDPbEJs.js"
+  ],
+  "src/data/site.js": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "src/lib/analytics.js": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "src/lib/lead.js": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/lead-BcchksL2.js"
+  ],
+  "src/main.js": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "src/pages/AboutPage.vue": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/AboutPage-D61_DOKf.js"
+  ],
+  "src/pages/CatalogPage.vue": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/CatalogPage-DQBEWXJp.js"
+  ],
+  "src/pages/ContactsPage.vue": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/ContactsPage-DpKqZ3x4.js"
+  ],
+  "src/pages/HomePage.vue": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/HomePage-DajetleG.js",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/HomePage-C0T4vHFe.css"
+  ],
+  "src/pages/LegalPage.vue": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/LegalPage-BgDPbEJs.js"
+  ],
+  "src/pages/NotFoundPage.vue": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/NotFoundPage-CUy-ktRp.js"
+  ],
+  "src/pages/PriceListPage.vue": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/PriceListPage-D6p9Ya0B.js"
+  ],
+  "src/pages/ProductPage.vue": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/ProductPage-CvuMNa09.js"
+  ],
+  "src/pages/SuppliersPage.vue": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/SuppliersPage-COxTzqyN.js"
+  ],
+  "src/pages/ThanksPage.vue": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/ThanksPage-GjYfoppA.js"
+  ],
+  "src/styles/ds.css": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "src/styles/main.css": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ],
+  "src/styles/tokens.css": [
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-greek-wght-normal-DL7QRZyv.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2",
+    "/EgorChet/tdkamchatka/claude/audit-tdkamchatka-2ldyt1/preview/v16/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2"
+  ]
+}
