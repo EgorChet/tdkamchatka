@@ -28,8 +28,9 @@ export function organizationLd(locale = 'ru') {
       postalCode: a.postalCode,
       addressCountry: a.country,
     },
-    sameAs: [site.social.telegram, site.social.vk],
   }
+  const social = [site.social.telegram, site.social.vk].filter(Boolean)
+  if (social.length) ld.sameAs = social
   if (site.inn) ld.taxID = site.inn
   if (site.geo) ld.geo = { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng }
   return ld
@@ -66,7 +67,8 @@ export function useSeo({
   const fullTitle = clampTitle(fullTitle0, title)
   const url = abs(path)
   const alt = twinPath(path)
-  const altUrl = abs(alt)
+  // hreflang только у страниц с настоящим двойником: ссылка должна вести туда и обратно
+  const paired = !noindex && twinPath(alt).replace(/\/$/, '') === path.replace(/\/$/, '')
   const og = image.startsWith('http') ? image : `${SITE_URL}/img/${image}`
   const graph = [organizationLd(locale), ...ld]
   if (crumbs.length) {
@@ -101,9 +103,13 @@ export function useSeo({
     ],
     link: [
       { rel: 'canonical', href: url },
-      { rel: 'alternate', hreflang: 'ru', href: abs(locale === 'ru' ? path : twinPath(path)) },
-      { rel: 'alternate', hreflang: 'en', href: abs(locale === 'en' ? path : twinPath(path)) },
-      { rel: 'alternate', hreflang: 'x-default', href: abs('/') },
+      ...(paired
+        ? [
+            { rel: 'alternate', hreflang: 'ru', href: abs(locale === 'ru' ? path : alt) },
+            { rel: 'alternate', hreflang: 'en', href: abs(locale === 'en' ? path : alt) },
+            { rel: 'alternate', hreflang: 'x-default', href: abs(locale === 'ru' ? path : alt) },
+          ]
+        : []),
     ],
     script: graph.map((g) => ({ type: 'application/ld+json', innerHTML: JSON.stringify(g) })),
   })

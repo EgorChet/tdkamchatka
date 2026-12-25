@@ -150,6 +150,15 @@ export const groups = {
     ],
   },
 }
+/** Сводная страница /catalog: в меню и подсчётах групп не участвует */
+export const allGroup = {
+  photo: 'fish-tile.webp',
+  name: { ru: 'Весь каталог', en: 'Full catalogue' },
+  lead: {
+    ru: 'Рыба свежезамороженная, икра лососевая и полуфабрикаты от производителей Камчатки.',
+    en: 'Fresh-frozen fish and salmon caviar from Kamchatka producers.',
+  },
+}
 // EN catalogue has its own, shorter fish set (pink / chum / charr / cod) + caviar
 groups.fish.catsEn = ['gorbusha', 'keta', 'golets', 'treska']
 export const enCatMap = { pink: 'gorbusha', chum: 'keta', charr: 'golets', cod: 'treska' }

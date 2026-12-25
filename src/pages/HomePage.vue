@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue'
-import { img } from '../data/site.js'
+import { img, SITE_URL } from '../data/site.js'
 import { content } from '../data/content.js'
 import { groups, groupsFor, catsFor, productsIn, byLocale, producers, t, producerById } from '../data/catalog.js'
 import { useLocale } from '../composables/useLocale.js'
@@ -19,7 +19,7 @@ useSeo({
   title: page.value.title,
   description: page.value.description,
   path: isEn.value ? '/en/' : '/',
-  ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name[locale.value], url: isEn.value ? 'https://tdkamchatka.ru/en/' : 'https://tdkamchatka.ru/', inLanguage: locale.value }],
+  ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name[locale.value], url: `${SITE_URL}${isEn.value ? '/en/' : '/'}`, inLanguage: locale.value }],
 })
 
 const gl = computed(() => groupsFor(locale.value))
@@ -30,7 +30,7 @@ const prodList = producers
 const pick = (g, c, i = 0) => productsIn(locale.value, g, c)[i]
 const featured = computed(() =>
   (isEn.value
-    ? [pick('fish', 'gorbusha'), pick('fish', 'keta', 1), pick('fish', 'golets'), pick('fish', 'treska', 1), pick('caviar', 'salted'), pick('caviar', 'frozen')]
+    ? [pick('fish', 'gorbusha'), pick('fish', 'keta', 1), pick('fish', 'golets'), pick('fish', 'treska', 1), pick('caviar', 'salted'), pick('caviar', 'frozen'), pick('caviar', 'salted', 1), pick('caviar', 'frozen', 1)]
     : [pick('fish', 'gorbusha', 3), pick('fish', 'keta', 3), pick('fish', 'kijuch'), pick('fish', 'golets', 1), pick('caviar', 'salted'), pick('caviar', 'frozen'), pick('semi', 'steaks'), pick('semi', 'vacuum', 2)]
   ).filter(Boolean),
 )
@@ -52,12 +52,12 @@ const stats = computed(() => [
       <p class="hero__sub">{{ page.sub }}</p>
       <div class="hero__cta">
         <router-link class="btn js-primary-cta" :to="`${P}/price-list`">{{ ui.ctaPrice }}</router-link>
-        <router-link class="btn btn--ghost" :to="`${P}/fish`">{{ ui.ctaAllProducts }}</router-link>
+        <router-link class="btn btn--ghost" :to="`${P}/catalog`">{{ ui.ctaAllProducts }}</router-link>
       </div>
       <div class="hero__tiles">
         <router-link v-for="g in gl.slice(0, 2)" :key="g" :to="`${P}/${g}`" class="hero__tile">
           <img :src="img(groups[g].photo.replace('.webp', '-s.webp'))" alt="" width="120" height="120" decoding="async" />
-          <span><strong>{{ tx(groups[g].name) }}</strong><small>{{ ui.ctaOrder }} →</small></span>
+          <span><strong>{{ tx(groups[g].name) }}</strong><small>{{ L('Смотреть', 'View') }} →</small></span>
         </router-link>
       </div>
     </div>
@@ -103,7 +103,7 @@ const stats = computed(() => [
             <strong>{{ tx(groups[g].name) }}</strong>
             <em>{{ tx(groups[g].lead) }}</em>
             <span class="gtile__chips"><i v-for="c in catsFor(locale, g).slice(0, 5)" :key="c.slug">{{ tx(c.name) }}</i></span>
-            <span class="gtile__go">{{ ui.ctaOrder }} →</span>
+            <span class="gtile__go">{{ L('Смотреть', 'View') }} →</span>
           </span>
         </router-link>
       </div>
@@ -117,7 +117,7 @@ const stats = computed(() => [
           <p class="eyebrow">{{ ui.catalog }}</p>
           <h2>{{ isEn ? 'From the catalogue' : 'Из каталога' }}</h2>
         </div>
-        <router-link class="btn btn--dark" :to="`${P}/fish`">{{ ui.ctaAllProducts }} →</router-link>
+        <router-link class="btn btn--dark" :to="`${P}/catalog`">{{ ui.ctaAllProducts }} →</router-link>
       </div>
       <div class="pgrid">
         <ProductCard v-for="p in featured" :key="p.id" :p="p" />

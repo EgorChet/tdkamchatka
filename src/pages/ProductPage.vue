@@ -1,9 +1,10 @@
 <script setup>
 import { computed, ref } from 'vue'
-import { img } from '../data/site.js'
+import { img, SITE_URL } from '../data/site.js'
 import { content } from '../data/content.js'
 import { groups, catsFor, productById, productsIn, producerById, labels, photo, specLine, t } from '../data/catalog.js'
 import { useLocale } from '../composables/useLocale.js'
+import { useRequest } from '../composables/useRequest.js'
 import { useSeo } from '../composables/useSeo.js'
 import ProductCard from '../components/ProductCard.vue'
 import LeadForm from '../components/LeadForm.vue'
@@ -16,6 +17,17 @@ const g = computed(() => groups[p.value?.group])
 const cat = computed(() => catsFor(locale.value, p.value?.group).find((c) => c.slug === p.value?.cat))
 const prod = computed(() => producerById[p.value?.producer])
 const idx = ref(0)
+const total = computed(() => p.value?.photos.length || 0)
+const go = (d) => { idx.value = (idx.value + d + total.value) % total.value }
+// свайп по главному фото
+let sx = 0, sy = 0
+const onStart = (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY }
+const onEnd = (e) => {
+  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy
+  if (total.value > 1 && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1)
+}
+const { has, toggle } = useRequest()
+const reqTitle = computed(() => [p.value.name, specLine(p.value, locale.value), prod.value && tx(prod.value.short)].filter(Boolean).join(' — '))
 
 const rows = computed(() => {
   const x = p.value
@@ -44,11 +56,13 @@ const path = `${P}/product/${props.id}`
 
 if (p.value) {
   const x = p.value
+  const details = [x.cut && (isEn.value && x.cut === 'ПБГ' ? 'HG' : x.cut), x.form && (x.form === 'iqf' ? (isEn.value ? 'IQF' : 'штучная') : isEn.value ? 'BQF' : 'блок'), x.size, x.range, x.grade, x.pack].filter(Boolean).join(', ')
   const desc = isEn.value
     ? `${x.name}${prod.value ? ', ' + tx(prod.value.short) : ''}. ${specLine(x, 'en')}. Wholesale, price on request. TD Kamchatka.`
     : `${x.name} оптом${prod.value ? ', ' + tx(prod.value.short) : ''}. ${specLine(x, 'ru')}. Цена и условия — по запросу. ТД Камчатка, склад в Москве.`
   useSeo({
-    title: `${x.name}${prod.value ? ' — ' + tx(prod.value.short) : ''}`,
+    // разделка, заморозка, размер и сорт отличают позиции одной рыбы — без них заголовки повторялись
+    title: `${x.name}${prod.value ? ' — ' + tx(prod.value.short) : ''}${details ? ', ' + details : ''}`,
     description: desc,
     path,
     image: `${x.photos.length ? photo(x.id, 1) : 'og-cover.webp'}`,
@@ -64,7 +78,7 @@ if (p.value) {
         '@type': 'Product',
         name: x.name,
         description: desc,
-        image: x.photos.map((n) => `https://tdkamchatka.ru/img/p/${n}.webp`),
+        image: x.photos.map((n) => `${SITE_URL}/img/p/${n}.webp`),
         category: tx(g.value.name),
         ...(prod.value ? { brand: { '@type': 'Brand', name: tx(prod.value.short) }, manufacturer: { '@type': 'Organization', name: tx(prod.value.name) } } : {}),
       },
@@ -83,9 +97,15 @@ if (p.value) {
       </nav>
       <div class="pdp__grid">
         <div class="pdp__gallery">
-          <div class="pdp__main"><img :key="idx" :src="img(photo(p.id, idx + 1))" :alt="`${p.name} — ${idx + 1}`" width="1100" height="825" fetchpriority="high" /></div>
-          <div v-if="p.photos.length > 1" class="pdp__thumbs">
-            <button v-for="(n, i) in p.photos" :key="n" type="button" :class="{ 'is-on': i === idx }" :aria-label="`${isEn ? 'Photo' : 'Фото'} ${i + 1}`" @click="idx = i">
+          <div class="pdp__main" @touchstart.passive="onStart" @touchend.passive="onEnd"><img :key="idx" :src="img(photo(p.id, idx + 1))" :alt="`${p.name} — ${idx + 1}`" width="1100" height="825" fetchpriority="high" />
+            <template v-if="total > 1">
+              <button class="pdp__nav pdp__nav--p" type="button" :aria-label="isEn ? 'Previous photo' : 'Предыдущее фото'" @click="go(-1)">←</button>
+              <button class="pdp__nav pdp__nav--n" type="button" :aria-label="isEn ? 'Next photo' : 'Следующее фото'" @click="go(1)">→</button>
+              <span class="pdp__count">{{ idx + 1 }} / {{ total }}</span>
+            </template>
+          </div>
+          <div v-if="total > 1" class="pdp__thumbs">
+            <button v-for="(n, i) in p.photos" :key="n" type="button" :class="{ 'is-on': i === idx }" :aria-current="i === idx ? 'true' : null" :aria-label="`${isEn ? 'Photo' : 'Фото'} ${i + 1}`" @click="idx = i">
               <img :src="img(photo(p.id, i + 1, true))" alt="" width="104" height="104" loading="lazy" />
             </button>
           </div>
@@ -97,7 +117,8 @@ if (p.value) {
           <p class="pdp__price"><b>{{ ui.askPrice }}</b><span>{{ ui.noPrices }}</span></p>
           <div class="pdp__cta">
             <a class="btn js-primary-cta" href="#request">{{ ui.requestPrice }}</a>
-            <a class="btn btn--ghost-dark" :href="`tel:${site.phones.sales[0].href}`" data-track="phone_click">{{ site.phones.sales[0].label }}</a>
+            <button class="btn btn--ghost-dark" type="button" :aria-pressed="has(p.id)" @click="toggle(p.id, reqTitle)">{{ has(p.id) ? (isEn ? '✓ In request' : '✓ В заявке') : (isEn ? '+ Add to request' : '+ В заявку') }}</button>
+            <a class="pdp__tel" :href="`tel:${site.phones.sales[0].href}`" data-track="phone_click">{{ isEn ? site.phones.sales[0].intl : site.phones.sales[0].label }}</a>
           </div>
           <table class="specs">
             <caption class="sr">{{ ui.specs }}</caption>
@@ -111,18 +132,18 @@ if (p.value) {
       </div>
     </div>
   </section>
-  <section v-else class="section"><div class="container narrow"><h1>{{ ui.notFound }}</h1><router-link class="btn" :to="isEn ? '/en/' : '/'">{{ ui.backHome }}</router-link></div></section>
+  <section v-else class="section" style="min-height:70svh"><div class="container narrow"><h1>{{ ui.notFound }}</h1><router-link class="btn" :to="isEn ? '/en/' : '/'">{{ ui.backHome }}</router-link></div></section>
 
   <section v-if="p" id="request" class="section section--soft">
     <div class="container narrow">
-      <div v-reveal><LeadForm :source="`product-${p.id}`" :title="ui.requestPrice" :product="p.name + (specLine(p, locale) ? ' — ' + specLine(p, locale) : '')" /></div>
+      <div v-reveal><LeadForm :source="`product-${p.id}`" :title="ui.requestPrice" :product="reqTitle" /></div>
     </div>
   </section>
 
   <section v-if="related.length" class="section">
     <div class="container">
       <div class="head"><h2>{{ ui.related }}</h2></div>
-      <div class="pgrid"><ProductCard v-for="r in related" :key="r.id" :p="r" /></div>
+      <div class="pgrid pgrid--rel"><ProductCard v-for="r in related" :key="r.id" :p="r" /></div>
     </div>
   </section>
 </template>

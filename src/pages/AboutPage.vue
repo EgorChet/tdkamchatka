@@ -22,7 +22,7 @@ useSeo({ title: page.title, description: page.description, path: `${P}/about`, c
         <p class="about__slogan">{{ page.slogan }}</p>
         <div class="about__cta">
           <router-link class="btn" :to="`${P}/price-list`">{{ ui.ctaPrice }}</router-link>
-          <router-link class="btn btn--ghost-dark" :to="`${P}/fish`">{{ ui.ctaAllProducts }}</router-link>
+          <router-link class="btn btn--ghost-dark" :to="`${P}/catalog`">{{ ui.ctaAllProducts }}</router-link>
         </div>
       </div>
       <div v-reveal="100" class="collage" aria-hidden="true">

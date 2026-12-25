@@ -1,6 +1,7 @@
 <script setup>
 import { useLocale } from '../composables/useLocale.js'
 import { useSeo } from '../composables/useSeo.js'
+import { SITE_URL } from '../data/site.js'
 import PageHero from '../components/PageHero.vue'
 import LeadForm from '../components/LeadForm.vue'
 import LineIcon from '../components/LineIcon.vue'
@@ -12,13 +13,13 @@ const ld = {
   '@context': 'https://schema.org',
   '@graph': site.offices.map((o, i) => ({
     '@type': 'LocalBusiness',
-    '@id': `https://tdkamchatka.ru/#office-${i}`,
+    '@id': `${SITE_URL}/#office-${i}`,
     name: `${site.name[locale.value]} — ${tx(o.city)}`,
     telephone: o.phone.href,
     email: o.email,
     openingHours: site.openingHours,
     address: { '@type': 'PostalAddress', streetAddress: tx(o.address), addressLocality: tx(o.city), addressCountry: 'RU' },
-    parentOrganization: { '@id': 'https://tdkamchatka.ru/#org' },
+    parentOrganization: { '@id': `${SITE_URL}/#org` },
   })),
 }
 useSeo({

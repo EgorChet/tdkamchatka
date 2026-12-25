@@ -5,6 +5,7 @@
 Сайт: {{SITE}}/ (русский), {{SITE}}/en/ (English)
 
 ## Каталог
+- [Весь каталог]({{SITE}}/catalog/): все позиции с поиском и фильтрами по производителю, заморозке и размеру
 - [Рыба свежезамороженная]({{SITE}}/fish/): горбуша, кета, кижуч, голец, камбала, треска, навага, молоки и фарш
 - [Икра лососевая]({{SITE}}/caviar/): солёная фасованная, солёно-мороженая без консервантов, подарочные наборы
 - [Полуфабрикаты]({{SITE}}/semi/): штучка и филе (вакуум), стейки
@@ -23,4 +24,4 @@
 - Режим работы: Пн–Пт 09:00–18:00; заявки через сайт принимаются круглосуточно
 
 ## English
-- [Home]({{SITE}}/en/), [Salmon caviar]({{SITE}}/en/caviar/), [Fresh-frozen fish]({{SITE}}/en/fish/), [Partners]({{SITE}}/en/suppliers/), [Price list request]({{SITE}}/en/price-list/), [Contacts]({{SITE}}/en/contacts/)
+- [Home]({{SITE}}/en/), [Full catalogue]({{SITE}}/en/catalog/), [Salmon caviar]({{SITE}}/en/caviar/), [Fresh-frozen fish]({{SITE}}/en/fish/), [Partners]({{SITE}}/en/suppliers/), [Price list request]({{SITE}}/en/price-list/), [Contacts]({{SITE}}/en/contacts/)

@@ -29,6 +29,7 @@ const mk = (pre) => {
     { path: `${pre}/privacy`, component: pages.Legal, props: { doc: 'privacy' } },
     { path: `${pre}/thanks`, component: pages.Thanks, meta: { noindex: true } },
   ]
+  r.push({ path: `${pre}/catalog`, component: pages.Catalog, props: { group: 'all' } })
   for (const g of ['fish', 'caviar', 'semi']) {
     r.push({ path: `${pre}/${g}`, component: pages.Catalog, props: { group: g } })
     r.push({ path: `${pre}/${g}/:category`, component: pages.Catalog, props: (rt) => ({ group: g, category: rt.params.category }) })
@@ -71,9 +72,10 @@ export const createApp = ViteSSG(
     routes,
     base: import.meta.env.BASE_URL,
     scrollBehavior(to, from, saved) {
-      if (saved) return saved
+      if (saved) return { ...saved, behavior: 'instant' }
+      if (to.path === from.path && !to.hash) return false // смена фильтра в адресе не прокручивает страницу
       if (to.hash) return { el: to.hash, top: 90, behavior: 'smooth' }
-      return { top: 0 }
+      return { top: 0, behavior: 'instant' } // новая страница сразу с начала, без прокрутки через весь экран
     },
   },
   ({ app, router, isClient }) => {

@@ -18,7 +18,6 @@ useSeo({
   crumbs: [{ name: isEn.value ? 'Partners' : 'Поставщики', path: `${P}/suppliers` }],
 })
 const count = (id) => byLocale(locale.value).filter((p) => p.producer === id).length
-const firstGroup = (id) => byLocale(locale.value).find((p) => p.producer === id)?.group || 'fish'
 </script>
 
 <template>
@@ -31,7 +30,7 @@ const firstGroup = (id) => byLocale(locale.value).find((p) => p.producer === id)
           <h2>{{ tx(p.name) }}</h2>
           <ul class="producer__facts"><li v-for="f in p.facts[locale]" :key="f">{{ f }}</li></ul>
           <p v-for="(para, i) in p.text[locale]" :key="i">{{ para }}</p>
-          <router-link v-if="count(p.id)" class="btn btn--dark btn--sm" :to="`${P}/${firstGroup(p.id)}?producer=${p.id}`">
+          <router-link v-if="count(p.id)" class="btn btn--dark btn--sm" :to="`${P}/catalog?producer=${p.id}`">
             {{ isEn ? 'Products' : 'Продукция' }} ({{ count(p.id) }}) →
           </router-link>
         </div>

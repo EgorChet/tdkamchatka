@@ -86,7 +86,10 @@ export const site = {
 const navFor = (locale) => {
   const en = locale === 'en'
   const p = en ? '/en' : ''
-  const items = [{ to: `${p}/about`, label: en ? 'About us' : 'О компании' }]
+  const items = [
+    { to: `${p}/catalog`, label: en ? 'Catalogue' : 'Каталог' },
+    { to: `${p}/about`, label: en ? 'About us' : 'О компании' },
+  ]
   for (const g of groupsFor(locale)) {
     items.push({
       to: `${p}/${g}`,
@@ -111,20 +114,20 @@ export function twinPath(path = '/') {
   const clean = path.replace(/\/$/, '') || '/'
   const isEn = clean === '/en' || clean.startsWith('/en/')
   const rest = isEn ? clean.replace(/^\/en/, '') || '/' : clean
-  if (!isEn && /^\/(rules|offer|cookies)$/.test(clean)) return '/en/'
+  if (!isEn && /^\/(rules|offer|cookies|404)$/.test(clean)) return '/en/'
   const to = (r) => (isEn ? r : r === '/' ? '/en/' : `/en${r}`)
   const m = rest.match(/^\/product\/(.+)$/)
   if (m) {
     const p = catalog.find((x) => x.id === m[1])
     const g = p?.group || 'fish'
     const twinLocale = isEn ? 'ru' : 'en'
-    return groupsFor(twinLocale).includes(g) ? to(`/${g}`) : to('/')
+    return groupsFor(twinLocale).includes(g) ? to(`/${g}`) : to('/catalog')
   }
   const m2 = rest.match(/^\/(fish|caviar|semi)(?:\/([^/]+))?$/)
   if (m2) {
     const twinLocale = isEn ? 'ru' : 'en'
     const g = m2[1]
-    if (!groupsFor(twinLocale).includes(g)) return to('/')
+    if (!groupsFor(twinLocale).includes(g)) return to('/catalog')
     const hasCat = m2[2] && catsFor(twinLocale, g).some((c) => c.slug === m2[2])
     return to(hasCat ? rest : `/${g}`)
   }

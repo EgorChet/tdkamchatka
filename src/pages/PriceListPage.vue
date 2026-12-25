@@ -22,7 +22,7 @@ useSeo({
   <section id="lead" class="section">
     <div class="container narrow">
       <div v-reveal><LeadForm source="price-list" email-only :title="isEn ? 'Price list' : 'Прайс-лист'" :button="isEn ? 'Get the price list' : 'Получить прайс-лист'" :text="isEn ? 'Prices depend on the producer, size and volume — we will send the current list.' : 'Цены зависят от производителя, размера и объёма партии — отправим актуальный список.'" /></div>
-      <p class="muted center">{{ isEn ? 'Or call' : 'Или позвоните' }}: <a :href="`tel:${site.phones.sales[0].href}`" data-track="phone_click">{{ site.phones.sales[0].label }}</a></p>
+      <p class="muted center" style="margin-top: var(--sp-4)">{{ isEn ? 'Or call' : 'Или позвоните' }}: <a :href="`tel:${site.phones.sales[0].href}`" data-track="phone_click">{{ isEn ? site.phones.sales[0].intl : site.phones.sales[0].label }}</a></p>
     </div>
   </section>
 </template>

@@ -9,7 +9,10 @@ useSeo({ title: ui.value.notFound, description: ui.value.notFound, path: '/404',
     <div class="container" style="text-align:center">
       <h1>404</h1>
       <p>{{ ui.notFound }}</p>
-      <router-link class="btn" :to="homeTo">{{ ui.backHome }}</router-link>
+      <div class="thanks__act">
+        <router-link class="btn" :to="`${isEn ? '/en' : ''}/catalog`">{{ ui.ctaAllProducts }}</router-link>
+        <router-link class="btn btn--ghost-dark" :to="homeTo">{{ ui.backHome }}</router-link>
+      </div>
     </div>
   </section>
 </template>
