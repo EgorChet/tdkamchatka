@@ -1,6 +1,7 @@
 import { ViteSSG } from 'vite-ssg'
 import { initAnalytics } from './lib/analytics.js'
 import App from './App.vue'
+import { catsFor } from './data/catalog.js'
 import './styles/tokens.css'
 import './styles/main.css'
 import './styles/ds.css'
@@ -31,8 +32,11 @@ const mk = (pre) => {
   ]
   r.push({ path: `${pre}/catalog`, component: pages.Catalog, props: { group: 'all' } })
   for (const g of ['fish', 'caviar', 'semi']) {
+    if (!catsFor(pre ? 'en' : 'ru', g).length) continue
     r.push({ path: `${pre}/${g}`, component: pages.Catalog, props: { group: g } })
-    r.push({ path: `${pre}/${g}/:category`, component: pages.Catalog, props: (rt) => ({ group: g, category: rt.params.category }) })
+    // только существующие категории: опечатка в адресе ведёт на 404, а не на весь раздел
+    const slugs = catsFor(pre ? 'en' : 'ru', g).map((c) => c.slug).join('|')
+    if (slugs) r.push({ path: `${pre}/${g}/:category(${slugs})`, component: pages.Catalog, props: (rt) => ({ group: g, category: rt.params.category }) })
   }
   if (!pre) {
     for (const d of ['rules', 'offer', 'cookies']) r.push({ path: `/${d}`, component: pages.Legal, props: { doc: d } })

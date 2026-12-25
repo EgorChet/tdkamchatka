@@ -11,7 +11,11 @@ export function useLocale() {
   const menu = computed(() => nav[locale.value])
   const homeTo = computed(() => (isEn.value ? '/en/' : '/'))
   const privacyTo = computed(() => (isEn.value ? '/en/privacy' : '/privacy'))
-  const otherLangTo = computed(() => twinPath(route.path))
+  const otherLangTo = computed(() => {
+    // у несуществующей страницы нет двойника: ведём на главную другого языка
+    if (route.matched.some((m) => m.path.includes('pathMatch'))) return isEn.value ? '/' : '/en/'
+    return twinPath(route.path)
+  })
   const address = computed(() => site.address[locale.value])
   const companyName = computed(() => site.name[locale.value])
   const tagline = computed(() => site.tagline[locale.value])

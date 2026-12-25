@@ -8,6 +8,7 @@ import { useRequest } from '../composables/useRequest.js'
 import { useSeo } from '../composables/useSeo.js'
 import ProductCard from '../components/ProductCard.vue'
 import LeadForm from '../components/LeadForm.vue'
+import NotFoundPage from './NotFoundPage.vue'
 
 const props = defineProps({ id: { type: String, required: true } })
 const { locale, ui, isEn, tx, site } = useLocale()
@@ -45,7 +46,7 @@ const rows = computed(() => {
   if (x.grade) r.push([L('Сорт', 'Grade'), x.grade])
   if (x.kind) r.push([L('Тип', 'Type'), x.kind])
   if (x.pack) r.push([L('Фасовка', 'Pack'), x.pack])
-  if (x.box) r.push([L('В коробке', 'Per box'), x.box])
+  if (x.box) r.push([L('В коробке', 'Per box'), x.box.replace(/ (в коробке|per box)$/, '')])
   if (prod.value) r.push([ui.value.producer, tx(prod.value.name)])
   return r
 })
@@ -90,9 +91,9 @@ if (p.value) {
 <template>
   <section v-if="p" class="pdp">
     <div class="container">
-      <nav class="crumbs crumbs--dark" :aria-label="ui.home">
-        <router-link :to="isEn ? '/en/' : '/'">{{ ui.home }}</router-link><span>/</span>
-        <router-link :to="`${P}/${p.group}`">{{ tx(g.name) }}</router-link><span>/</span>
+      <nav class="crumbs crumbs--dark" :aria-label="isEn ? 'Breadcrumbs' : 'Навигационная цепочка'">
+        <router-link :to="isEn ? '/en/' : '/'">{{ ui.home }}</router-link><span aria-hidden="true">/</span>
+        <router-link :to="`${P}/${p.group}`">{{ tx(g.name) }}</router-link><span aria-hidden="true">/</span>
         <router-link v-if="cat" :to="`${P}/${p.group}/${cat.slug}`">{{ tx(cat.name) }}</router-link>
       </nav>
       <div class="pdp__grid">
@@ -132,7 +133,7 @@ if (p.value) {
       </div>
     </div>
   </section>
-  <section v-else class="section" style="min-height:70svh"><div class="container narrow"><h1>{{ ui.notFound }}</h1><router-link class="btn" :to="isEn ? '/en/' : '/'">{{ ui.backHome }}</router-link></div></section>
+  <NotFoundPage v-else />
 
   <section v-if="p" id="request" class="section section--soft">
     <div class="container narrow">
