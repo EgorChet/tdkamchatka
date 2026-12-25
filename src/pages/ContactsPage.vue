@@ -40,6 +40,7 @@ useSeo({
           <li v-for="o in site.offices" :key="o.phone.href">
             <strong>{{ isEn ? o.city.en + ' office' : 'Офис: ' + o.city.ru }}</strong>
             <span class="offices__row"><LineIcon name="pin" />{{ tx(o.address) }}</span>
+            <a class="offices__map" :href="`https://yandex.ru/maps/?text=${encodeURIComponent(`${o.city.ru}, ${o.address.ru}`)}`" target="_blank" rel="noopener">{{ isEn ? 'Open on the map' : 'Открыть на карте' }}<span class="sr"> ({{ tx(o.city) }}, {{ isEn ? 'opens in a new tab' : 'в новой вкладке' }})</span></a>
             <a class="offices__row" :href="`tel:${o.phone.href}`" data-track="phone_click"><LineIcon name="phone" />{{ isEn ? o.phone.intl : o.phone.label }}</a>
             <a class="offices__row" :href="`mailto:${o.email}`" data-track="email_click"><LineIcon name="mail" />{{ o.email }}</a>
           </li>

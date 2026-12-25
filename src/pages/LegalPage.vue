@@ -16,7 +16,8 @@ useSeo({
   path,
   crumbs: [{ name: seoTitle, path }],
 })
-const isH = (b) => b[0] === 'h' || (/^\d+\.\s/.test(b[1]) && b[1] === b[1].toUpperCase())
+// заголовок — строка прописными («2. ОБЩИЕ ПОЛОЖЕНИЯ») или помеченная h; реквизиты, телефоны и почта заголовками не бывают
+const isH = ([kind, s]) => !/\d{4}|@|^(Тел|ООО «ТД Камчатка»)/.test(s) && (kind === 'h' || (s.length > 3 && s === s.toUpperCase()))
 </script>
 
 <template>

@@ -104,7 +104,7 @@ export const producerById = Object.fromEntries(producers.map((p) => [p.id, p]))
 /** Groups & categories. `slug` is the URL segment (RU and EN share it). */
 export const groups = {
   fish: {
-    photo: 'fish-tile.webp',
+    photo: 'catch-tile.webp',
     nav: { ru: 'Рыба', en: 'Fish' },
     name: { ru: 'Рыба свежезамороженная', en: 'Fresh-frozen fish' },
     lead: {
@@ -152,7 +152,7 @@ export const groups = {
 }
 /** Сводная страница /catalog: в меню и подсчётах групп не участвует */
 export const allGroup = {
-  photo: 'fish-tile.webp',
+  photo: 'catch-tile.webp',
   name: { ru: 'Весь каталог', en: 'Full catalogue' },
   lead: {
     ru: 'Рыба свежезамороженная, икра лососевая и полуфабрикаты от производителей Камчатки.',

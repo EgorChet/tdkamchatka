@@ -5,6 +5,7 @@ import { useLocale } from '../composables/useLocale.js'
 import { useSeo } from '../composables/useSeo.js'
 import PageHero from '../components/PageHero.vue'
 import LeadForm from '../components/LeadForm.vue'
+import OrderTerms from '../components/OrderTerms.vue'
 
 const { locale, ui, isEn, tx, site } = useLocale()
 const P = isEn.value ? '/en' : ''
@@ -25,4 +26,5 @@ useSeo({
       <p class="muted center" style="margin-top: var(--sp-4)">{{ isEn ? 'Or call' : 'Или позвоните' }}: <a :href="`tel:${site.phones.sales[0].href}`" data-track="phone_click">{{ isEn ? site.phones.sales[0].intl : site.phones.sales[0].label }}</a></p>
     </div>
   </section>
+  <OrderTerms v-if="!isEn" />
 </template>

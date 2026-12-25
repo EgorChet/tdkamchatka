@@ -12,7 +12,7 @@ const jobs = [
   [f('01409561'), 'about-2.webp', { w: 800 }],
   [f('TUL03913'), 'about-3.webp', { w: 900 }],
   [f('TUL04484'), 'fish-tile.webp', { w: 1200 }],
-  [f('tild3533-3234-4535-b361-643635383739'), 'caviar-tile.webp', { w: 1200 }],
+  [f('tild3533-3234-4535-b361-643635383739'), 'catch-tile.webp', { w: 1200 }],
   [f('partner1'), 'partners/vostochny.webp', { w: 500, flat: true }],
   [f('tild3964'), 'partners/maksimovsky.webp', { w: 500, flat: true }],
   [f('tild3337'), 'partners/bekerev.webp', { w: 500, flat: true }],

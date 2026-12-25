@@ -53,6 +53,7 @@ const p = () => (isEn.value ? '/en' : '')
           <router-link :to="privacyTo">{{ ui.privacy }}</router-link>
           <router-link v-if="!isEn" to="/rules">{{ ui.rules }}</router-link>
           <router-link v-if="!isEn" to="/offer">{{ ui.offer }}</router-link>
+          <router-link v-if="!isEn" to="/cookies">{{ ui.cookies }}</router-link>
         </span>
       </div>
     </div>

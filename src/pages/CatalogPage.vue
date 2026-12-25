@@ -9,6 +9,7 @@ import { SITE_URL } from '../data/site.js'
 import PageHero from '../components/PageHero.vue'
 import ProductCard from '../components/ProductCard.vue'
 import LeadForm from '../components/LeadForm.vue'
+import OrderTerms from '../components/OrderTerms.vue'
 
 const props = defineProps({ group: { type: String, default: 'fish' }, category: { type: String, default: '' } })
 const { locale, ui, isEn, tx } = useLocale()
@@ -73,7 +74,7 @@ useSeo({
 
 // filters
 const q = ref('')
-const norm = (v) => v.toLowerCase().replace(/ё/g, 'е')
+const norm = (v) => v.toLowerCase().replace(/ё/g, 'е').replace(/(\d)\.(?=\d)/g, '$1,').replace(/[–—]/g, '-')
 const words = computed(() => norm(q.value).split(/\s+/).filter(Boolean))
 const hay = (p) => norm([p.name, p.full, specLine(p, locale.value), p.producer && tx(producerById[p.producer].short)].filter(Boolean).join(' '))
 const fProducer = ref('')
@@ -190,6 +191,8 @@ const showGlossary = computed(() => props.group === 'fish' || isAll.value)
       </dl>
     </div>
   </section>
+
+  <OrderTerms v-if="isAll && !isEn" />
 
   <section id="lead" class="section">
     <div class="container narrow">
