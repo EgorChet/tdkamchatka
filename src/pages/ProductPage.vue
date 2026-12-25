@@ -137,7 +137,7 @@ if (p.value) {
 
   <section v-if="p" id="request" class="section section--soft">
     <div class="container narrow">
-      <div v-reveal><LeadForm :source="`product-${p.id}`" :title="ui.requestPrice" :product="reqTitle" /></div>
+      <div v-reveal><LeadForm :source="`product-${p.id}`" :title="ui.requestPrice" :product="reqTitle" :product-id="p.id" /></div>
     </div>
   </section>
 

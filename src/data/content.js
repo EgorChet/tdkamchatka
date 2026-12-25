@@ -161,13 +161,13 @@ const glossary = {
     ['НР', 'Неразделанная (целая рыба)'],
     ['IQF / штучная', 'Индивидуальная шоковая заморозка каждой рыбы'],
     ['Блочная', 'Заморозка рыбы блоком'],
-    ['S / M / L', 'Размерные группы: от мелкой к крупной (диапазон веса указан в карточке)'],
+    ['S / M / L', 'Размерные группы: от мелкой к крупной (вес или длина — в карточке товара, где они известны)'],
   ],
   en: [
     ['HG', 'Headed and gutted'],
     ['IQF', 'Individually quick frozen, piece by piece'],
     ['BQF', 'Block quick frozen'],
-    ['S / M / L', 'Size groups from small to large (weight range is given on the item page)'],
+    ['S / M / L', 'Size groups from small to large'],
   ],
 }
 

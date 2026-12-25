@@ -55,9 +55,13 @@ watch(
 )
 // новая страница: фокус на её начало, чтобы клавиатура и скринридер не оставались на старом месте
 watch(
-  () => route.path,
+  () => route.path + route.hash,
   // пауза нужна меню: пока оно закрывается, страница под ним недоступна для фокуса
-  () => setTimeout(() => { if (!route.hash) document.getElementById('main')?.focus({ preventScroll: true }) }, 60),
+  () => setTimeout(() => {
+    const el = (route.hash && document.getElementById(route.hash.slice(1))) || document.getElementById('main')
+    if (el && !el.hasAttribute('tabindex')) el.tabIndex = -1
+    el?.focus({ preventScroll: true })
+  }, 60),
 )
 
 let raf = 0

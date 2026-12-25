@@ -15,7 +15,8 @@ const props = defineProps({ group: { type: String, default: 'fish' }, category: 
 const { locale, ui, isEn, tx } = useLocale()
 const route = useRoute()
 const router = useRouter()
-const ownPath = route.path
+const bare = (p) => p.replace(/\/$/, '') // при прямом входе адрес заканчивается на «/»
+const ownPath = bare(route.path)
 const P = isEn.value ? '/en' : ''
 
 const isAll = computed(() => props.group === 'all')
@@ -83,7 +84,7 @@ const fSize = ref('')
 // фильтры хранятся в адресе: ссылкой можно поделиться, «Назад» их не теряет.
 // Читаем после гидратации — в готовой странице параметров адреса нет.
 const readQuery = () => {
-  if (route.path !== ownPath) return // уже уходим со страницы: чужой адрес не читаем и не меняем
+  if (bare(route.path) !== ownPath) return // уже уходим со страницы: чужой адрес не читаем и не меняем
   const v = route.query
   fProducer.value = producersHere.value.includes(v.producer) ? v.producer : ''
   fForm.value = formsHere.value.includes(v.form) ? v.form : ''
@@ -94,7 +95,7 @@ const readQuery = () => {
 let timer = 0
 const writeQuery = () => {
   clearTimeout(timer)
-  if (route.path !== ownPath) return
+  if (bare(route.path) !== ownPath) return
   const { producer, form, size, q: s, ...rest } = route.query
   const next = { producer: fProducer.value, form: fForm.value, size: fSize.value, q: q.value.trim() }
   if ((producer || '') === next.producer && (form || '') === next.form && (size || '') === next.size && (s || '') === next.q) return

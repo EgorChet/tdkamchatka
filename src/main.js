@@ -78,7 +78,7 @@ export const createApp = ViteSSG(
     scrollBehavior(to, from, saved) {
       if (saved) return { ...saved, behavior: 'instant' }
       if (to.path === from.path && !to.hash) return false // смена фильтра в адресе не прокручивает страницу
-      if (to.hash) return { el: to.hash, top: 90, behavior: 'smooth' }
+      if (to.hash) return { el: to.hash, top: 90, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }
       return { top: 0, behavior: 'instant' } // новая страница сразу с начала, без прокрутки через весь экран
     },
   },

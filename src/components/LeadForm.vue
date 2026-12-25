@@ -1,5 +1,5 @@
 <script setup>
-import { ref, toRefs, computed } from 'vue'
+import { ref, toRefs, computed, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { site } from '../data/site.js'
 import { goal, attribution } from '../lib/analytics.js'
@@ -12,6 +12,7 @@ const props = defineProps({
   title: { type: String, default: '' },
   text: { type: String, default: '' },
   product: { type: String, default: '' },
+  productId: { type: String, default: '' },
   withMessage: { type: Boolean, default: true },
   withCity: { type: Boolean, default: false },
   /** price-list mode: only email is required */
@@ -23,8 +24,6 @@ const router = useRouter()
 const { ui, locale, privacyTo, isEn } = useLocale()
 
 const { name, phone, email, city, message } = toRefs(draft)
-/** объём для товара, со страницы которого пишут */
-const qty = ref('')
 const agree = ref(false)
 const hp = ref('')
 const state = ref('idle')
@@ -32,8 +31,18 @@ const state = ref('idle')
 const form = ref(null)
 const tried = ref(false)
 const { items, remove, setQty, clear } = useRequest()
-/** позиции из заявки, кроме той, что уже указана на странице товара */
-const list = computed(() => items.value.filter((x) => x.title !== props.product))
+/** позиции из заявки, кроме той, со страницы которой пишут */
+const list = computed(() => items.value.filter((x) => !props.productId || x.id !== props.productId))
+/** объём для товара страницы: если он уже в заявке, берём и меняем количество там */
+const own = computed(() => (props.productId ? items.value.find((x) => x.id === props.productId) : null))
+const typed = ref('')
+const qty = computed({
+  get: () => (own.value ? own.value.qty : typed.value),
+  set: (v) => { typed.value = v; if (own.value) setQty(props.productId, v) },
+})
+watch(() => !!own.value, (on) => { if (on && typed.value && !own.value.qty) setQty(props.productId, typed.value) })
+/** номера других стран (+81, +84…) общий формат принял бы за российские */
+const tidyPhone = (v) => (/^\s*\+\s*[^7\s]/.test(v) ? v : prettyPhone(v))
 const L = (ru, en) => (isEn.value ? en : ru)
 const withQty = (title, q) => (q && q.trim() ? `${title} — ${q.trim()}` : title)
 /** строка об источнике визита: только если он известен, прямой заход менеджеру ничего не говорит */
@@ -62,7 +71,7 @@ async function submit() {
     return focusInvalid(form.value)
   }
   state.value = 'sending'
-  phone.value = prettyPhone(phone.value) // отправка по Enter: поле ещё не потеряло фокус
+  phone.value = tidyPhone(phone.value) // отправка по Enter: поле ещё не потеряло фокус
   const payload = {
     name: name.value, phone: phone.value, email: email.value, city: city.value, message: message.value,
     product: props.product && withQty(props.product, qty.value), items: list.value.map((x) => withQty(x.title, x.qty)), source: props.source, locale: locale.value,
@@ -112,7 +121,7 @@ async function submit() {
       <input v-model="qty" type="text" class="lead__qty" maxlength="30" autocomplete="off" :placeholder="L('Сколько: кг, коробки', 'How much: kg, boxes')" :aria-label="`${L('Нужное количество', 'Quantity needed')}: ${product}`" />
     </div>
     <div v-if="list.length" class="lead__items">
-      <b>{{ L('В заявке', 'In your request') }}: {{ list.length }}</b>
+      <b>{{ productId ? L('Ещё в заявке', 'Also in your request') : L('В заявке', 'In your request') }}: {{ list.length }}</b>
       <ul>
         <li v-for="x in list" :key="x.id"><span>{{ x.title }}</span><input :value="x.qty" type="text" class="lead__qty" maxlength="30" autocomplete="off" :placeholder="L('Кг, коробки', 'Kg, boxes')" :aria-label="`${L('Нужное количество', 'Quantity needed')}: ${x.title}`" @input="setQty(x.id, $event.target.value)" /><button type="button" :aria-label="`${L('Убрать', 'Remove')}: ${x.title}`" @click="remove(x.id)">×</button></li>
       </ul>
@@ -124,7 +133,7 @@ async function submit() {
       </label>
       <label>
         <span>{{ ui.formPhone }}</span>
-        <input v-model="phone" type="tel" autocomplete="tel" inputmode="tel" :placeholder="isEn ? ui.formPhone : '+7 (___) ___-__-__'" :aria-invalid="!!err.phone" @blur="phone = prettyPhone(phone)" />
+        <input v-model="phone" type="tel" autocomplete="tel" inputmode="tel" :placeholder="isEn ? ui.formPhone : '+7 (___) ___-__-__'" :aria-invalid="!!err.phone" @blur="phone = tidyPhone(phone)" />
         <em v-if="err.phone" class="field-err">{{ err.phone }}</em>
       </label>
       <label>

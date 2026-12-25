@@ -12,6 +12,7 @@ const { menu, ui, homeTo, otherLangTo, site, companyName, isEn, address } = useL
 
 /** Pages that start with a full-width photo hero: header floats transparent over it. */
 const overlay = computed(() => {
+  if (route.matched.some((m) => m.path.includes('pathMatch'))) return false // на странице 404 фото нет
   const p = (route.path.replace(/^\/en(?=\/|$)/, '').replace(/\/$/, '')) || '/'
   return !/^\/(product|thanks)\b/.test(p) && (/^\/$|^\/(about|suppliers|contacts|price-list|catalog|fish|caviar|semi|privacy|rules|offer|cookies)(\/|$)/.test(p))
 })
