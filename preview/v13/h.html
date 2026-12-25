@@ -15,8 +15,9 @@ if(m==='view'){ // ?m=view&p=catalog/&w=320,390&h=800&y=0&full=1
   o.remove();for(const pg of (q.get('p')||'').split(','))for(const w of (q.get('w')||'320,390').split(',')){const i=await open(pg,+w,+(q.get('h')||800));await ready(i)
    const d=i.contentDocument;d.documentElement.style.scrollBehavior='auto'
    if(q.get('full')){d.querySelectorAll('.reveal-pending').forEach(e=>e.classList.add('is-in'));d.querySelectorAll('img').forEach(e=>e.loading='eager');i.height=Math.min(d.documentElement.scrollHeight,+(q.get('max')||6000))}
+   if(q.get('coarse')){let k=0;const walk=rs=>{for(const r of rs){if(r.media&&/coarse/.test(r.media.mediaText)){r.media.mediaText='all';k++}if(r.cssRules)walk(r.cssRules)}};for(const x of d.styleSheets){try{walk(x.cssRules)}catch{}}document.title='coarse '+k}
    if(q.get('click')){for(const s of q.get('click').split('|')){d.querySelector(s)?.click();await W(500)}}
    if(q.get('to'))d.querySelector(q.get('to'))?.scrollIntoView({block:'start'});else i.contentWindow.scrollTo(0,+(q.get('y')||0))}
-  F.insertAdjacentHTML('afterend','<b>DONE</b>');document.title='ready'
+  F.insertAdjacentHTML('afterend','<b>DONE</b>');document.title+=' ready'
 }else{const mod=await import('./'+m+'.js?'+Date.now());await mod.default({open,ready,W,log,B,F,q});F.remove();log('DONE');document.title='ready'}
 </script>
