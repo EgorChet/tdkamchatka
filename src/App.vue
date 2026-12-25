@@ -53,6 +53,12 @@ watch(
   () => route.fullPath,
   () => nextTick(() => setTimeout(watchCta, 350)),
 )
+// новая страница: фокус на её начало, чтобы клавиатура и скринридер не оставались на старом месте
+watch(
+  () => route.path,
+  // пауза нужна меню: пока оно закрывается, страница под ним недоступна для фокуса
+  () => setTimeout(() => { if (!route.hash) document.getElementById('main')?.focus({ preventScroll: true }) }, 60),
+)
 
 let raf = 0
 const onScroll = () => {
@@ -82,7 +88,7 @@ onBeforeUnmount(() => {
   <a class="skip" href="#main">{{ isEn ? 'Skip to content' : 'К содержимому' }}</a>
   <div class="progress" ref="bar" aria-hidden="true" />
   <SiteHeader />
-  <main id="main">
+  <main id="main" tabindex="-1">
     <!-- key: у каждой страницы свой заголовок, canonical и язык, поэтому при смене адреса страница создаётся заново -->
     <router-view v-slot="{ Component, route: r }"><component :is="Component" :key="r.path.replace(/\/$/, '')" /></router-view>
   </main>

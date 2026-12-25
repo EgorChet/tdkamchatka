@@ -152,7 +152,7 @@ const stats = computed(() => [
       </div>
       <div class="plogos">
         <router-link v-for="(p, i) in prodList" :key="p.id" v-reveal="i * 50" :to="`${P}/suppliers#${p.id}`" class="plogo">
-          <img :src="img(p.logo)" :alt="tx(p.name)" width="240" height="120" loading="lazy" />
+          <img :src="img(p.logo)" alt="" width="240" height="120" loading="lazy" />
           <span>{{ tx(p.short) }}</span>
         </router-link>
       </div>

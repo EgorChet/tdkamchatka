@@ -50,7 +50,7 @@ useSeo({ title: page.title, description: page.description, path: `${P}/about`, c
       </div>
       <div class="plogos">
         <router-link v-for="p in producers" :key="p.id" :to="`${P}/suppliers#${p.id}`" class="plogo">
-          <img :src="img(p.logo)" :alt="tx(p.name)" width="240" height="120" loading="lazy" /><span>{{ tx(p.short) }}</span>
+          <img :src="img(p.logo)" alt="" width="240" height="120" loading="lazy" /><span>{{ tx(p.short) }}</span>
         </router-link>
       </div>
     </div>
