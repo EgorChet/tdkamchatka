@@ -103,4 +103,9 @@ export const createApp = ViteSSG(
       }
     }
   },
+  {
+    // оживляем готовую разметку, а не рисуем страницу второй раз.
+    // Исключение: 404.html открывается по любому адресу и на любом языке, там рисуем заново (метку ставит postbuild)
+    hydration: typeof document !== 'undefined' && !document.documentElement.hasAttribute('data-fresh'),
+  },
 )

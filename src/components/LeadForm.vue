@@ -3,7 +3,7 @@ import { ref, toRefs, computed, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { site } from '../data/site.js'
 import { goal, attribution } from '../lib/analytics.js'
-import { lastLead, validPhone, validEmail, prettyPhone, focusInvalid } from '../lib/lead.js'
+import { lastLead, validPhone, shortMobile, validEmail, prettyPhone, focusInvalid } from '../lib/lead.js'
 import { useLocale } from '../composables/useLocale.js'
 import { useRequest, draft } from '../composables/useRequest.js'
 
@@ -41,8 +41,6 @@ const qty = computed({
   set: (v) => { typed.value = v; if (own.value) setQty(props.productId, v) },
 })
 watch(() => !!own.value, (on) => { if (on && typed.value && !own.value.qty) setQty(props.productId, typed.value) })
-/** номера других стран (+81, +84…) общий формат принял бы за российские */
-const tidyPhone = (v) => (/^\s*\+\s*[^7\s]/.test(v) ? v : prettyPhone(v))
 const L = (ru, en) => (isEn.value ? en : ru)
 const withQty = (title, q) => (q && q.trim() ? `${title} — ${q.trim()}` : title)
 /** строка об источнике визита: только если он известен, прямой заход менеджеру ничего не говорит */
@@ -55,7 +53,7 @@ const err = computed(() => {
   if (!tried.value) return {}
   const p = phone.value.trim(), m = email.value.trim()
   const badMail = L('Проверьте адрес почты', 'Check the email address')
-  const badPhone = L('Проверьте номер — нужно не меньше 10 цифр', 'Check the number, at least 10 digits')
+  const badPhone = shortMobile(p) ? L('В номере не хватает цифры', 'One digit is missing') : L('Проверьте номер — нужно не меньше 10 цифр', 'Check the number, at least 10 digits')
   return {
     phone: p ? (validPhone(p) ? '' : badPhone) : !props.emailOnly && !m ? L('Укажите телефон или почту', 'Enter a phone or an email') : '',
     email: m ? (validEmail(m) ? '' : badMail) : props.emailOnly ? L('Укажите почту — на неё придёт прайс-лист', 'Enter an email to receive the price list') : '',
@@ -71,7 +69,7 @@ async function submit() {
     return focusInvalid(form.value)
   }
   state.value = 'sending'
-  phone.value = tidyPhone(phone.value) // отправка по Enter: поле ещё не потеряло фокус
+  phone.value = prettyPhone(phone.value) // отправка по Enter: поле ещё не потеряло фокус
   const payload = {
     name: name.value, phone: phone.value, email: email.value, city: city.value, message: message.value,
     product: props.product && withQty(props.product, qty.value), items: list.value.map((x) => withQty(x.title, x.qty)), source: props.source, locale: locale.value,
@@ -133,7 +131,7 @@ async function submit() {
       </label>
       <label>
         <span>{{ ui.formPhone }}</span>
-        <input v-model="phone" type="tel" autocomplete="tel" inputmode="tel" :placeholder="isEn ? ui.formPhone : '+7 (___) ___-__-__'" :aria-invalid="!!err.phone" @blur="phone = tidyPhone(phone)" />
+        <input v-model="phone" type="tel" autocomplete="tel" inputmode="tel" :placeholder="isEn ? ui.formPhone : '+7 (___) ___-__-__'" :aria-invalid="!!err.phone" @blur="phone = prettyPhone(phone)" />
         <em v-if="err.phone" class="field-err">{{ err.phone }}</em>
       </label>
       <label>

@@ -19,7 +19,11 @@ for (const p of cat) {
 
 export default defineConfig({
   base: process.env.BASE_PATH || '/',
-  define: { __APP_BUILD_ID__: JSON.stringify(buildId) },
+  define: {
+    __APP_BUILD_ID__: JSON.stringify(buildId),
+    // HYDRATION_DETAILS=1 npm run build: в консоли видно, где готовая разметка разошлась с клиентской
+    __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: JSON.stringify(!!process.env.HYDRATION_DETAILS),
+  },
   plugins: [
     vue(),
     {

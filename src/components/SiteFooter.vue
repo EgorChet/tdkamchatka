@@ -26,7 +26,7 @@ const p = () => (isEn.value ? '/en' : '')
             <img :src="img(isEn ? 'logo-en.webp' : 'logo-white.webp')" :alt="companyName" width="96" height="96" loading="lazy" />
           </router-link>
           <p>{{ site.legalName }}</p>
-          <p class="muted">{{ isEn ? 'PSRN' : 'ОГРН' }} {{ site.ogrn }} <br />{{ isEn ? 'Tax ID' : 'ИНН' }} {{ site.inn }}</p>
+          <p class="muted site-footer__ids"><span>{{ isEn ? 'PSRN' : 'ОГРН' }} {{ site.ogrn }}</span> <span>{{ isEn ? 'Tax ID' : 'ИНН' }} {{ site.inn }}</span></p>
           <p class="muted">{{ site.hours[locale] }}</p>
         </div>
         <div v-for="g in groupsFor(locale)" :key="g" class="site-footer__cat" :class="{ 'is-open': openCat === g }">

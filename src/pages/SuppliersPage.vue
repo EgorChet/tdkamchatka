@@ -30,9 +30,7 @@ const count = (id) => byLocale(locale.value).filter((p) => p.producer === id).le
           <h2>{{ tx(p.name) }}</h2>
           <ul class="producer__facts"><li v-for="f in p.facts[locale]" :key="f">{{ f }}</li></ul>
           <p v-for="(para, i) in p.text[locale]" :key="i">{{ para }}</p>
-          <router-link v-if="count(p.id)" class="btn btn--dark btn--sm" :to="`${P}/catalog?producer=${p.id}`">
-            {{ isEn ? 'Products' : 'Продукция' }} ({{ count(p.id) }}) →
-          </router-link>
+          <router-link v-if="count(p.id)" class="btn btn--dark btn--sm" :to="`${P}/catalog?producer=${p.id}`">{{ isEn ? 'Products' : 'Продукция' }} ({{ count(p.id) }}) →</router-link>
         </div>
       </article>
     </div>

@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, copyFileSync, existsSync, readdirSync, statSync } from 'node:fs'
+import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 
 const SITE = (process.env.VITE_SITE_URL || 'https://tdkamchatka.ru').replace(/\/$/, '')
@@ -35,8 +35,9 @@ writeFileSync(
     : `User-agent: *\nDisallow: /\n`,
 )
 
-if (existsSync(join(dist, '404', 'index.html'))) copyFileSync(join(dist, '404', 'index.html'), join(dist, '404.html'))
-else if (existsSync(join(dist, 'index.html'))) copyFileSync(join(dist, 'index.html'), join(dist, '404.html'))
+// data-fresh: страница открывается по чужому адресу, поэтому main.js рисует её заново, а не оживляет готовую разметку
+const page404 = ['404/index.html', 'index.html'].map((f) => join(dist, f)).find((f) => existsSync(f))
+if (page404) writeFileSync(join(dist, '404.html'), readFileSync(page404, 'utf8').replace('<html', '<html data-fresh'))
 
 if (process.env.CNAME) writeFileSync(join(dist, 'CNAME'), process.env.CNAME + '\n')
 writeFileSync(join(dist, '.nojekyll'), '')
