@@ -1,11 +1,11 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, toRefs, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { site } from '../data/site.js'
-import { goal, attribution, attributionLine } from '../lib/analytics.js'
+import { goal, attribution } from '../lib/analytics.js'
 import { lastLead, validPhone, validEmail, prettyPhone, focusInvalid } from '../lib/lead.js'
 import { useLocale } from '../composables/useLocale.js'
-import { useRequest } from '../composables/useRequest.js'
+import { useRequest, draft } from '../composables/useRequest.js'
 
 const props = defineProps({
   source: { type: String, default: 'site' },
@@ -22,21 +22,25 @@ const props = defineProps({
 const router = useRouter()
 const { ui, locale, privacyTo, isEn } = useLocale()
 
-const name = ref('')
-const phone = ref('')
-const email = ref('')
-const city = ref('')
-const message = ref('')
+const { name, phone, email, city, message } = toRefs(draft)
+/** объём для товара, со страницы которого пишут */
+const qty = ref('')
 const agree = ref(false)
 const hp = ref('')
 const state = ref('idle')
 
 const form = ref(null)
 const tried = ref(false)
-const { items, remove, clear } = useRequest()
+const { items, remove, setQty, clear } = useRequest()
 /** позиции из заявки, кроме той, что уже указана на странице товара */
 const list = computed(() => items.value.filter((x) => x.title !== props.product))
 const L = (ru, en) => (isEn.value ? en : ru)
+const withQty = (title, q) => (q && q.trim() ? `${title} — ${q.trim()}` : title)
+/** строка об источнике визита: только если он известен, прямой заход менеджеру ничего не говорит */
+const visitSource = () => {
+  const a = attribution()
+  return [a.utm_source, a.utm_medium, a.utm_campaign, a.utm_content, a.utm_term].filter((v) => v && !['direct', 'none'].includes(v)).join(' / ')
+}
 /** достаточно телефона или почты; в запросе прайса обязательна почта */
 const err = computed(() => {
   if (!tried.value) return {}
@@ -58,9 +62,10 @@ async function submit() {
     return focusInvalid(form.value)
   }
   state.value = 'sending'
+  phone.value = prettyPhone(phone.value) // отправка по Enter: поле ещё не потеряло фокус
   const payload = {
     name: name.value, phone: phone.value, email: email.value, city: city.value, message: message.value,
-    product: props.product, items: list.value.map((x) => x.title), source: props.source, locale: locale.value,
+    product: props.product && withQty(props.product, qty.value), items: list.value.map((x) => withQty(x.title, x.qty)), source: props.source, locale: locale.value,
     page: typeof location !== 'undefined' ? location.href : '',
     attribution: attribution(),
   }
@@ -75,15 +80,15 @@ async function submit() {
   } else {
     const row = (k, v) => v && `${k}: ${v}`
     const text = [
-      `${L('Заявка с сайта', 'Website request')} (${props.source})`,
-      row(ui.value.requestFor, props.product),
+      L('Заявка с сайта ТД Камчатка', 'Request from the TD Kamchatka website'),
+      row(ui.value.requestFor, props.product && withQty(props.product, qty.value)),
       row(ui.value.formName, name.value),
       row(ui.value.formPhone, phone.value),
       row(ui.value.formEmail, email.value),
       row(ui.value.formCity, city.value),
       row(ui.value.formMessage, message.value),
-      list.value.length && `\n${L('Позиции', 'Items')}:\n${list.value.map((x, i) => `${i + 1}. ${x.title}`).join('\n')}`,
-      attributionLine() && `\n${attributionLine()}`,
+      list.value.length && `\n${L('Позиции', 'Items')}:\n${list.value.map((x, i) => `${i + 1}. ${withQty(x.title, x.qty)}`).join('\n')}`,
+      visitSource() && `\n${L('Источник визита', 'Visit source')}: ${visitSource()}`,
     ].filter(Boolean).join('\n')
     const subject = props.product ? `${L('Запрос цены', 'Price request')}: ${props.product}` : props.emailOnly ? L('Запрос прайс-листа', 'Price list request') : L('Заявка с сайта', 'Website request')
     const href = `mailto:${site.emails.sales}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`
@@ -92,7 +97,8 @@ async function submit() {
   }
   goal('lead_form', { source: props.source })
   state.value = 'ok'
-  if (list.value.length) clear()
+  // без сервера письмо ещё не отправлено: список остаётся, пока посетитель сам не очистит его на следующем шаге
+  if (site.formEndpoint && items.value.length) clear()
   router.push(isEn.value ? '/en/thanks' : '/thanks')
 }
 </script>
@@ -101,11 +107,14 @@ async function submit() {
   <form ref="form" class="lead" novalidate @submit.prevent="submit">
     <h2 v-if="title">{{ title }}</h2>
     <p v-if="text" class="lead__text">{{ text }}</p>
-    <p v-if="product" class="lead__product"><span>{{ ui.requestFor }}</span> {{ product }}</p>
+    <div v-if="product" class="lead__product">
+      <p><span>{{ ui.requestFor }}</span> {{ product }}</p>
+      <input v-model="qty" type="text" class="lead__qty" maxlength="30" autocomplete="off" :placeholder="L('Сколько: кг, коробки', 'How much: kg, boxes')" :aria-label="`${L('Нужное количество', 'Quantity needed')}: ${product}`" />
+    </div>
     <div v-if="list.length" class="lead__items">
       <b>{{ L('В заявке', 'In your request') }}: {{ list.length }}</b>
       <ul>
-        <li v-for="x in list" :key="x.id"><span>{{ x.title }}</span><button type="button" :aria-label="`${L('Убрать', 'Remove')}: ${x.title}`" @click="remove(x.id)">×</button></li>
+        <li v-for="x in list" :key="x.id"><span>{{ x.title }}</span><input :value="x.qty" type="text" class="lead__qty" maxlength="30" autocomplete="off" :placeholder="L('Кг, коробки', 'Kg, boxes')" :aria-label="`${L('Нужное количество', 'Quantity needed')}: ${x.title}`" @input="setQty(x.id, $event.target.value)" /><button type="button" :aria-label="`${L('Убрать', 'Remove')}: ${x.title}`" @click="remove(x.id)">×</button></li>
       </ul>
     </div>
     <div class="lead__grid">
