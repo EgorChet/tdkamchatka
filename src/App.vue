@@ -53,14 +53,28 @@ watch(
   () => route.fullPath,
   () => nextTick(() => setTimeout(watchCta, 350)),
 )
+// tabindex только на время фокуса: с постоянным клик по тексту переводил фокус на весь <main>, и Tab прыгал к началу страницы
+const focusHere = (el) => {
+  if (!el) return
+  if (el.tabIndex < 0 && !el.hasAttribute('tabindex')) {
+    const off = () => {
+      el.removeAttribute('tabindex')
+      el.removeEventListener('blur', off)
+      el.removeEventListener('pointerdown', off)
+    }
+    el.tabIndex = -1
+    el.addEventListener('blur', off)
+    el.addEventListener('pointerdown', off)
+  }
+  el.focus({ preventScroll: true })
+}
+const toMain = () => focusHere(document.getElementById('main'))
 // новая страница: фокус на её начало, чтобы клавиатура и скринридер не оставались на старом месте
 watch(
   () => route.path + route.hash,
   // пауза нужна меню: пока оно закрывается, страница под ним недоступна для фокуса
   () => setTimeout(() => {
-    const el = (route.hash && document.getElementById(route.hash.slice(1))) || document.getElementById('main')
-    if (el && !el.hasAttribute('tabindex')) el.tabIndex = -1
-    el?.focus({ preventScroll: true })
+    focusHere((route.hash && document.getElementById(route.hash.slice(1))) || document.getElementById('main'))
   }, 60),
 )
 
@@ -89,10 +103,10 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <a class="skip" href="#main">{{ isEn ? 'Skip to content' : 'К содержимому' }}</a>
+  <a class="skip" href="#main" @click="toMain">{{ isEn ? 'Skip to content' : 'К содержимому' }}</a>
   <div class="progress" ref="bar" aria-hidden="true" />
   <SiteHeader />
-  <main id="main" tabindex="-1">
+  <main id="main">
     <!-- key: у каждой страницы свой заголовок, canonical и язык, поэтому при смене адреса страница создаётся заново -->
     <router-view v-slot="{ Component, route: r }"><component :is="Component" :key="r.path.replace(/\/$/, '')" /></router-view>
   </main>
