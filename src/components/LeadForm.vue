@@ -66,7 +66,13 @@ async function submit() {
   tried.value = true
   if (err.value.phone || err.value.email || err.value.agree) {
     state.value = 'idle'
-    return focusInvalid(form.value)
+    await focusInvalid(form.value)
+    // если страница ещё плавно едет, focus() не довозит до поля: показываем его с подписью сразу и ещё раз, когда прокрутка закончится
+    const el = document.activeElement
+    const show = () => document.activeElement === el && el.closest('label')?.scrollIntoView({ block: 'nearest' })
+    show()
+    setTimeout(show, 700)
+    return
   }
   state.value = 'sending'
   phone.value = prettyPhone(phone.value) // отправка по Enter: поле ещё не потеряло фокус
